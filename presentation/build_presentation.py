@@ -1335,7 +1335,7 @@ header(
     "P2",
     page=9,
     source="Sources: DECISION.md §3-§4 · tau2-bench/RESULTS.md:66 (F2) · "
-    "poc/ecommerce4/README.md · AI_USAGE.md row 17",
+    "tau2-bench/poc/ecommerce4/README.md · AI_USAGE.md row 17",
 )
 cards = [
     (
@@ -1344,7 +1344,7 @@ cards = [
         "momentstudio codebase - the council ruled they do not clear the novelty bar "
         "as a semester contribution.",
         "Contribution I - the generator (v1 built)",
-        "taskgen: {f_init, f_sol, f_assert} coupon/VAT/returns issues, 14 in 5 groups; "
+        "taskgen: {f_init, f_sol, f_assert} coupon/VAT/returns issues, 14 in 5\u00a0groups; "
         "120 generated tasks, each proven solvable before it is written; the harness's "
         "own validation passes 728/728 (Condition 1).",
     ),
@@ -1527,7 +1527,7 @@ stat_row4(
         ),
         (
             "kappa 0.333",
-            "Cohen's kappa between the two\ninstruments on\nsession-level flag/no-flag",
+            "Cohen's kappa between\nthe two instruments on\nsession-level flag/no-flag",
             PRIMARY,
         ),
         (
@@ -1765,7 +1765,8 @@ add_text(
     1.45,
     para(
         "AdaMAST head-to-head (520-session stratified sample): its own agreement gate "
-        "scored kappa 0.315 against the kappa ≥ 0.75 bar → review_required. The tool "
+        "scored kappa 0.315 against the "
+        "kappa\u00a0≥\u00a00.75\u00a0bar\u00a0→\u00a0review_required. The tool "
         "rejected its own induced taxonomy - a negative result we keep, not hide. "
         "Overlap with MAST-14: Jaccard 0.150 (their published 0.14).",
         size=13,
