@@ -937,7 +937,7 @@ s = slide()
 header(
     s,
     "JUDGE VALIDITY II · CHUNKED JUDGING, CONTROLLED",
-    "~93% of the lift is the model; location is the architecture",
+    "~90% of the lift is the model; location is the architecture",
     "P1",
     page=6,
     source="Source: trail/fullrun_hierarchical_judge.md "
@@ -995,9 +995,9 @@ stat_card(
     4.05,
     3.94,
     1.35,
-    "~93% model",
-    "the same-model flat control already scores 0.2065 of the 0.2190 "
-    "endpoint; the architecture's residual is +0.0125 (Wilcoxon p=0.80, n=148)",
+    "~90% model",
+    "the same-model flat control alone gives 0.1160 of the 0.1285 lift; "
+    "the architecture's residual is +0.0125 (Wilcoxon p=0.80, n=148)",
     vcolor=ACC_DEEP,
     vsize=19,
 )
@@ -1038,8 +1038,11 @@ notes(
     "Source: trail/fullrun_hierarchical_judge.md - three-row table at lines 81-83 "
     "(wF1 / location / joint: 0.3683/0.2472/0.0905, 0.4920/0.3858/0.2065, "
     "0.4489/0.5406/0.2190), effects at lines 103-104 (location +0.1547, p=1.1e-08, "
-    "65/9; joint +0.0125, p=0.80, 40/25) and line 125 (~93% model effect). Public gold "
-    "set: repo/benchmarking/data/{GAIA,SWE Bench}. Condition 11: DECISION.md SS4. "
+    "65/9; joint +0.0125, p=0.80, 40/25). Model share of the lift, recomputed from the "
+    "table: (0.2065 - 0.0905) / (0.2190 - 0.0905) = 0.1160 / 0.1285 = 90.3%. The source "
+    "text (line 125) and DECISION.md (Condition 11, finding F5) word this share as ~93%, "
+    "which the table does not reproduce; the slide states the recomputed figure. Public "
+    "gold set: repo/benchmarking/data/{GAIA,SWE Bench}. Condition 11: DECISION.md SS4. "
     "Presenter: Part 1.",
 )
 
@@ -1241,9 +1244,9 @@ add_text(
     4.35,
     2.0,
     para(
-        '"Chunked judging fixes LOCATION, not category agreement; ~93% of the joint '
-        'gain is the model" - finding F5, quotable only with the control attached. '
-        "That discipline is why the deck shows all three rows on slide 6, always.",
+        "Finding F5: chunked judging fixes LOCATION, not category agreement; ~90% of "
+        "the joint gain is the model. It is quotable only with the control attached - "
+        "that discipline is why the deck shows all three rows on slide 6, always.",
         size=12.5,
         color=TEXT,
         ls=1.2,
@@ -1257,7 +1260,8 @@ notes(
     "103-107. Macro-F1 (line 111): hierarchical 0.391 vs 0.297 for the flat glm/ultra "
     "artifact - no macro-F1 is recorded for the same-model flat control, so this pair "
     "mixes model and architecture. F5 status + Condition 11: DECISION.md SS10.3, "
-    "SS4. Presenter: Part 2.",
+    "SS4; F5 is worded there with ~93% for the model share, and the summary card uses "
+    "the 90.3% recomputed from the table (see the notes of slide 6). Presenter: Part 2.",
 )
 
 # ================= SLIDE 9 — contributions preview (P2) =================
