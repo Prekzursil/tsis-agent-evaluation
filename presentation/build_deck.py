@@ -8,18 +8,28 @@ its receipt (file cited in each slide's speaker notes) and never edited.
 
 Method follows the tss course builder: asphalt/slate/amber palette, sandwich
 structure (dark cover/close, light content), rounded cards + numbered chips,
-Segoe UI + Consolas pairing, source line per slide, overflow-safe text sizing
-(advance width ~0.5x font size per char when estimating wrap).
+source line per slide.
+
+Portability: the deck is set in Arial + Courier New. Both ship with Office and
+have metric-compatible stand-ins elsewhere (Liberation Sans/Mono, Arimo/Cousine),
+so lines break in the same places wherever one of them is installed - unlike
+Segoe UI + Consolas, which only Windows has. Wrapping is measured from Arial's
+real advance widths (text_width / wrap_lines below), not estimated from a
+per-character average, and was checked by rendering every slide in LibreOffice.
+Shapes carry no theme style reference and text boxes do not auto-resize, so a
+renderer has no theme shadow to add and no box to resize.
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import os
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,8 +52,31 @@ MUTED = RGBColor.from_string("66727F")
 GRID = RGBColor.from_string("DDE4EA")
 ON_DARK = RGBColor.from_string("F2F4F7")
 MUT_DARK = RGBColor.from_string("9AA6B4")
-SANS = "Segoe UI"
-MONO = "Consolas"
+SANS = "Arial"
+MONO = "Courier New"
+
+# Arial advance widths in 1/1000 em for ASCII 32-126 (regular, then bold), plus the
+# few non-ASCII characters the deck uses. Courier New is fixed-pitch at 600.
+_ASCII = "".join(chr(c) for c in range(32, 127))
+_REG_UNITS = (
+    "278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 "
+    "556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 "
+    "500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 "
+    "556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 "
+    "278 556 500 722 500 500 500 334 260 334 584"
+)
+_BOLD_UNITS = (
+    "278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 "
+    "556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 "
+    "556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 "
+    "556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 "
+    "333 611 556 778 556 556 500 389 280 389 584"
+)
+_W_REG = dict(zip(_ASCII, map(int, _REG_UNITS.split()), strict=True))
+_W_BOLD = dict(zip(_ASCII, map(int, _BOLD_UNITS.split()), strict=True))
+_W_EXTRA = {"\u2014": 1000, "\u2013": 556, "\u00a7": 556, "\u00b7": 333}
+MONO_ADV = 600
+LINE_EM = 1.2  # line pitch at single spacing, in em (measured in a LibreOffice render)
 
 W, H, M = 13.333, 7.5, 0.55
 CW = W - 2 * M  # 12.233
@@ -62,14 +95,58 @@ PART_LABEL = {
 prs = Presentation()
 prs.slide_width = Inches(W)
 prs.slide_height = Inches(H)
-BLANK = prs.slide_layouts[6]
+TITLE_ONLY = prs.slide_layouts[5]
 prs.core_properties.title = "Evaluating Agent Evaluation - TSIS 3-in-1"
 prs.core_properties.author = "VISALON · LIPAN · MURA · MOROZ (TSIS, FMI Master IS 2026-2027)"
+# the python-pptx template ships its own author and 2013 dates; replace them (a fixed
+# date keeps the build reproducible - bump it when the content changes)
+DECK_DATE = dt.datetime(2026, 12, 5)
+prs.core_properties.last_modified_by = prs.core_properties.author
+prs.core_properties.created = prs.core_properties.modified = DECK_DATE
+prs.core_properties.comments = "Built by presentation/build_deck.py"
+
+
+# ---------------- text measurement ----------------
+def text_width(text: str, size: float, bold: bool = False, font: str = SANS) -> float:
+    """Width in inches of `text` on one line at `size` pt."""
+    if font == MONO:
+        units = MONO_ADV * len(text)
+    else:
+        table = _W_BOLD if bold else _W_REG
+        units = sum(table.get(ch) or _W_EXTRA.get(ch, 556) for ch in text)
+    return units / 1000 * size / 72
+
+
+def wrap_lines(text: str, size: float, w: float, bold: bool = False, font: str = SANS) -> int:
+    """Lines `text` takes in a `w`-inch frame (greedy word wrap, like the renderers)."""
+    space = text_width(" ", size, bold, font)
+    total = 0
+    for chunk in text.split("\n"):
+        lines = 1
+        cur: float | None = None  # width of the line being filled; None until its first word
+        for word in chunk.split(" "):
+            ww = text_width(word, size, bold, font)
+            if cur is None:
+                cur = ww
+            elif cur + space + ww <= w:
+                cur += space + ww
+            else:
+                lines += 1
+                cur = ww
+        total += lines
+    return total
+
+
+def text_height(
+    text: str, size: float, w: float, ls: float = 1.0, bold: bool = False, font: str = SANS
+) -> float:
+    """Height in inches of `text` wrapped into a `w`-inch frame at line spacing `ls`."""
+    return wrap_lines(text, size, w, bold, font) * size * LINE_EM * ls / 72
 
 
 # ---------------- helpers ----------------
 def slide(bg: RGBColor = BG_LIGHT):
-    s = prs.slides.add_slide(BLANK)
+    s = prs.slides.add_slide(TITLE_ONLY)
     s.background.fill.solid()
     s.background.fill.fore_color.rgb = bg
     return s
@@ -107,8 +184,21 @@ def para(
 
 def add_text(s, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, wrap: bool = True):
     tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame
+    _fill_frame(tb.text_frame, paras, anchor, wrap)
+    return tb
+
+
+def set_title(s, x, y, w, h, pa):
+    """Write the slide title into its title placeholder, placed and styled like a text box."""
+    tb = s.shapes.title
+    tb.left, tb.top, tb.width, tb.height = Inches(x), Inches(y), Inches(w), Inches(h)
+    _fill_frame(tb.text_frame, pa, MSO_ANCHOR.TOP, True)
+    return tb
+
+
+def _fill_frame(tf, paras, anchor, wrap: bool) -> None:
     tf.word_wrap = wrap
+    tf.auto_size = MSO_AUTO_SIZE.NONE
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = anchor
     if isinstance(paras, dict):
@@ -132,7 +222,6 @@ def add_text(s, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, wrap: bool = True):
             f.bold = ro.get("bold", pa["bold"])
             f.name = ro.get("font", pa["font"])
             f.color.rgb = ro.get("color", pa["color"])
-    return tb
 
 
 def rect(s, x, y, w, h, fill, line=None, radius=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE):
@@ -148,6 +237,11 @@ def rect(s, x, y, w, h, fill, line=None, radius=None, shape=MSO_SHAPE.ROUNDED_RE
         sp.line.color.rgb = line
         sp.line.width = Pt(0.75)
     sp.shadow.inherit = False
+    # LibreOffice ignores the empty effect list above and draws the theme shadow anyway;
+    # without the style reference there is no theme effect left to draw
+    style = sp._element.find(qn("p:style"))
+    if style is not None:
+        sp._element.remove(style)
     if radius is not None and shape == MSO_SHAPE.ROUNDED_RECTANGLE:
         try:
             sp.adjustments[0] = radius
@@ -179,7 +273,7 @@ def hairline(s, x, y, w, color=GRID):
 
 def header(s, kicker, title, part, page=None, source=None, tsize=27):
     add_text(s, M, 0.4, CW - 3.4, 0.28, para(kicker, size=11, bold=True, color=PRIMARY))
-    add_text(s, M, 0.7, CW - 3.4, 0.75, para(title, size=tsize, bold=True, color=TEXT))
+    set_title(s, M, 0.7, CW - 3.4, 0.95, para(title, size=tsize, bold=True, color=TEXT))
     # presenter tag on every slide (top-right badge)
     bw = 3.15
     rect(s, W - M - bw, 0.44, bw, 0.42, CARD, radius=0.22)
@@ -216,15 +310,14 @@ def kv_rows(
     gap: float = 0.16,
     lead_color: RGBColor = PRIMARY,
 ):
-    """Row list: bold lead-in + muted description, hairline-separated, wrap-estimated."""
+    """Row list: bold lead-in + muted description, hairline-separated, wrap-measured."""
     cy = y
     for i, (lead, desc) in enumerate(rows):
-        add_text(s, x, cy, w, 0.3, para(lead, size=lead_size, bold=True, color=lead_color))
-        cpl = max(int(w / (desc_size * 0.5 / 72)), 1)
-        lines = max(1, -(-len(desc) // cpl))
-        dh = lines * desc_size * 1.26 / 72
-        add_text(s, x, cy + 0.31, w, dh + 0.05, para(desc, size=desc_size, color=MUTED, ls=1.12))
-        cy += 0.31 + dh + gap
+        lh = text_height(lead, lead_size, w, bold=True) + 0.07
+        add_text(s, x, cy, w, lh, para(lead, size=lead_size, bold=True, color=lead_color))
+        dh = text_height(desc, desc_size, w, ls=1.12)
+        add_text(s, x, cy + lh, w, dh + 0.05, para(desc, size=desc_size, color=MUTED, ls=1.12))
+        cy += lh + dh + gap
         if i < len(rows) - 1:
             hairline(s, x, cy - gap / 2, w)
     return cy
@@ -265,9 +358,7 @@ def stat_card(s, x, y, w, h, value, label, vcolor=PRIMARY, vsize=26, lsize=10.5,
     add_text(
         s, x + 0.18, y + 0.14, w - 0.36, 0.55, para(value, size=vsize, bold=True, color=vcolor)
     )
-    cpl = max(int((w - 0.36) / (lsize * 0.5 / 72)), 1)
-    lines = max(1, -(-len(label) // cpl))
-    lh = lines * lsize * 1.22 / 72
+    lh = text_height(label, lsize, w - 0.36, ls=1.1)
     add_text(
         s,
         x + 0.18,
@@ -291,9 +382,7 @@ def bullet(
     hh: float = 0.62,
 ):
     rect(s, x, y + 0.08, 0.09, 0.09, dot, radius=0.3)
-    cpl = max(int((w - 0.26) / (size * 0.5 / 72)), 1)
-    lines = max(1, -(-len(text) // cpl))
-    h = lines * size * 1.26 * ls / 72 + 0.04
+    h = text_height(text, size, w - 0.26, ls=ls) + 0.04
     add_text(s, x + 0.26, y - 0.02, w - 0.26, h, para(text, size=size, color=color, ls=ls))
     return h
 
@@ -313,7 +402,7 @@ add_text(
         color=ACCENT,
     ),
 )
-add_text(
+set_title(
     s, M, 1.15, CW, 1.0, para("Evaluating Agent Evaluation", size=54, bold=True, color=ON_DARK)
 )
 add_text(
@@ -450,9 +539,9 @@ kv_rows(
             "tau2-bench stack - which is why the council anchored here.",
         ),
     ],
-    lead_size=15,
-    desc_size=12.5,
-    gap=0.2,
+    lead_size=16,
+    desc_size=13.5,
+    gap=0.3,
 )
 rect(s, 7.85, 1.8, 4.93, 4.75, CARD, radius=0.05)
 add_text(
@@ -466,8 +555,9 @@ kv_rows(
     [
         (
             "tau2-bench (anchor)",
-            "Sierra Research dual-control harness, 8 domains, MIT license. GO - winner "
-            "of the council vote (DECISION.md SS1).",
+            "Sierra Research dual-control harness, MIT license; each of our sweeps covers "
+            "8 domains, custom e-commerce included. GO - winner of the council vote "
+            "(DECISION.md SS1).",
         ),
         (
             "TRAIL (supporting)",
@@ -580,7 +670,6 @@ for ri, row in enumerate(rows):
                 bold=hi or ci == 0,
                 color=ACC_DEEP if hi else (PRIMARY if ci == 0 else TEXT),
                 fill=ACC_TINT if hi else (BG_LIGHT if ri % 2 == 1 else CARD),
-                font=MONO if ci > 0 else SANS,
                 align=PP_ALIGN.LEFT if ci == 0 else PP_ALIGN.CENTER,
             )
 add_text(
@@ -644,7 +733,7 @@ stat_card(
     M,
     1.78,
     3.94,
-    1.5,
+    1.35,
     "13 / 14",
     "GLM-5.3 failing units that are pure COMMUNICATE-substring misses (custom domain)",
     vsize=25,
@@ -654,7 +743,7 @@ stat_card(
     M + 4.145,
     1.78,
     3.94,
-    1.5,
+    1.35,
     "12 / 12",
     "grok-4.7 failing units - identical taxonomy, deterministic per task",
     vsize=25,
@@ -664,16 +753,17 @@ stat_card(
     M + 8.29,
     1.78,
     3.94,
-    1.5,
+    1.35,
     "0 wrong writes",
-    "db_match=True and zero failed action checks on every failing unit of BOTH models",
+    "zero failed write-action checks on either model; DB correct on all 13 + 12 "
+    "substring misses (GLM's 14th failure is user-simulator drift)",
     vcolor=ACC_DEEP,
     vsize=21,
 )
 kv_rows(
     s,
     M,
-    3.55,
+    3.38,
     7.0,
     [
         (
@@ -691,17 +781,18 @@ kv_rows(
         (
             "What is owed before we quote it",
             "Today the finding generalizes from one self-authored domain (n=1). Condition 2: "
-            "the autopsy runs on the SHIPPED airline domain - the only 50/50 "
-            "[DB, COMMUNICATE] domain - before any benchmark-validity claim.",
+            "the autopsy runs on the SHIPPED airline domain - the only shipped domain "
+            "whose tasks (50 of 50) are scored on [DB, COMMUNICATE] - before any "
+            "benchmark-validity claim.",
         ),
     ],
     lead_size=14.5,
     desc_size=12,
     gap=0.2,
 )
-rect(s, 7.85, 3.55, 4.93, 2.9, CARD, radius=0.05)
-add_text(s, 8.15, 3.77, 4.35, 0.3, para("Why it matters", size=14.5, bold=True, color=PRIMARY))
-yy = 4.2
+rect(s, 7.85, 3.38, 4.93, 2.9, CARD, radius=0.05)
+add_text(s, 8.15, 3.6, 4.35, 0.3, para("Why it matters", size=14.5, bold=True, color=PRIMARY))
+yy = 4.03
 _b_semantic = (
     "Sierra shipped a semantic scorer in v2.0.0 - our A/B quantifies what that fix was worth "
     "(WP4, on the v2.0.0 flag)."
@@ -716,8 +807,14 @@ notes(
     s,
     "Source: tau2-bench/RESULTS.md:51-64 (GLM custom-domain autopsy, 13/14 failing units) "
     "and :140-148 (grok analyze_failures3.py over 56 ecommerce3 sims: 44 pass, 12 fail, "
-    "all 12 substring misses, db_match=True, zero failed action checks). Condition 2 and "
-    "the airline 50/50 fact: DECISION.md SS4 and research-sota.md SS1.4 (line 62). "
+    "all 12 substring misses, db_match=True, zero failed action checks). GLM detail: 0 "
+    "failed write-action checks over all 56 units; DB matched on 13 of the 14 failing "
+    "units - the 14th (coupon_task_2, trial 1) is user-simulator drift, not a wrong "
+    "write (RESULTS.md SS3, Finding 1). Condition 2 and the airline fact (50 of 50 "
+    "tasks use [DB, COMMUNICATE]; retail 0/114): DECISION.md SS4 and research-sota.md "
+    "SS1.4 (line 62). Not on the slide: RESULTS.md SS9 adds a third agent model "
+    "(nemotron-3-ultra, 56 sims, not enrolled in the offline gate) with the same shape - "
+    "16/16 failures carry a substring miss, 0 failed action checks, DB matched 15/16. "
     "Presenter: Part 2 (Victor MURA + Natalia MOROZ).",
 )
 
@@ -819,11 +916,11 @@ add_text(
         ls=1.18,
     ),
 )
-hairline(s, 8.15, 5.28, 4.35)
-yy = 5.45
+hairline(s, 8.15, 5.02, 4.35)
+yy = 5.2
 for txt in [
     "Fell back honestly: its corpus half is private journals (no teammate access).",
-    "Every TRAIL number tonight is either the public gold set or a published aggregate.",
+    "Every TRAIL number in this deck is either the public gold set or a published aggregate.",
 ]:
     yy += bullet(s, 8.15, yy, 4.35, txt, size=11, ls=1.12, hh=0) + 0.13
 notes(
@@ -957,7 +1054,10 @@ header(
     source="Source: trail/fullrun_hierarchical_judge.md SS2-SS3 (design + lines 90, 130-137)",
 )
 boxes = [
-    ("Trace", "one agent trace, up to megabytes - flat judging caps it at a 160K-token budget"),
+    (
+        "Trace",
+        "one agent trace, up to megabytes - flat judging caps it at a budget of 160K characters",
+    ),
     ("Windows", "chunk into units; window payloads keep near-full unit text (12K/unit cap)"),
     ("Votes", "each window votes on error class + span id, constrained to spans it actually saw"),
     ("Reconcile", "merge votes across windows; drop only 13% of candidates"),
@@ -1052,8 +1152,9 @@ add_text(
 )
 notes(
     s,
-    "Source: trail/fullrun_hierarchical_judge.md - design SS2 (windows -> votes -> "
-    "reconcile; 12K/unit cap vs 160K flat budget), SWE split at line 90 (0.3057/0.0086/"
+    "Source: trail/fullrun_hierarchical_judge.md - design SS1 (windows -> votes -> "
+    "reconcile; 12,000 chars/unit cap vs the 160,000-char flat budget, line 73 - both "
+    "are character budgets, not tokens), SWE split at line 90 (0.3057/0.0086/"
     "0.0000 vs 0.3888/0.0998/0.0000 vs 0.4018/0.1743/0.0308; SWE median 1.58 MB), "
     "effects at lines 130-137 (+0.155 location, p=1.1e-08, 65/9; span-id constraint). "
     "Reconciliation drop rate 13%: same file SS3. Presenter: Part 1.",
@@ -1108,9 +1209,9 @@ kv_rows(
     7.0,
     [
         (
-            "Macro-F1 still rises",
-            "0.297 to 0.391 - rare classes benefit from dedicated windows even as "
-            "frequent classes over-fire.",
+            "Macro-F1 is 0.391 - with no same-model baseline",
+            "The only flat macro-F1 on record is 0.297, from the glm/nemotron artifact - "
+            "a different model, so that gap is not evidence for chunking (Condition 11).",
         ),
         (
             "When chunking is worth it",
@@ -1152,8 +1253,10 @@ notes(
     s,
     "Source: trail/fullrun_hierarchical_judge.md SS3 - wF1 0.4920 -> 0.4489, predicted "
     "7.08 vs 5.68 errors/trace, FP profile (TOM 73 / Language-only 68 / INC 55), "
-    "reconciliation drops only 13%, 1.62x tokens (68.7K vs 42.5K), macro-F1 0.297 -> "
-    "0.391; effects table lines 103-107. F5 status + Condition 11: DECISION.md SS10.3, "
+    "reconciliation drops only 13%, 1.62x tokens (68.7K vs 42.5K); effects table lines "
+    "103-107. Macro-F1 (line 111): hierarchical 0.391 vs 0.297 for the flat glm/ultra "
+    "artifact - no macro-F1 is recorded for the same-model flat control, so this pair "
+    "mixes model and architecture. F5 status + Condition 11: DECISION.md SS10.3, "
     "SS4. Presenter: Part 2.",
 )
 
@@ -1180,8 +1283,9 @@ cards = [
     ),
     (
         "Gap 2 - dual-control (measured)",
-        "On ecommerce_poc the agent NEVER steers the user to the user-side write - the "
-        "signature failure of single-control e-commerce domains (F2, RESULTS.md:66).",
+        "On ecommerce_poc all 3 failing units fail the same way: the agent never guides "
+        "the user to the user-side write (update_saved_address, update_saved_vat_id) - "
+        "the dual-control signature failure (F2, RESULTS.md:66).",
         "Contribution II - shopper-app tools",
         "User-side tools (apply coupon in cart, pay VAT difference, scan receipt, open "
         "return portal) + user_db mirroring customer-visible state - true dual control "
@@ -1192,11 +1296,11 @@ cx = M
 for g_title, g_desc, c_title, c_desc in cards:
     rect(s, cx, 1.85, 5.98, 2.15, CARD, radius=0.05)
     add_text(s, cx + 0.3, 2.07, 5.38, 0.3, para(g_title, size=14.5, bold=True, color=ACC_DEEP))
-    add_text(s, cx + 0.3, 2.45, 5.38, 1.4, para(g_desc, size=12, color=TEXT, ls=1.2))
+    add_text(s, cx + 0.3, 2.45, 5.38, 1.4, para(g_desc, size=13, color=TEXT, ls=1.2))
     rect(s, cx + 0.6, 4.15, 0.34, 0.34, PRIM_LT, shape=MSO_SHAPE.DOWN_ARROW)
     rect(s, cx, 4.62, 5.98, 1.75, ACC_TINT, radius=0.05)
     add_text(s, cx + 0.3, 4.82, 5.38, 0.3, para(c_title, size=14.5, bold=True, color=ACC_DEEP))
-    add_text(s, cx + 0.3, 5.2, 5.38, 1.05, para(c_desc, size=11.5, color=TEXT, ls=1.18))
+    add_text(s, cx + 0.3, 5.2, 5.38, 1.05, para(c_desc, size=12.5, color=TEXT, ls=1.18))
     cx += 6.25
 notes(
     s,
@@ -1240,7 +1344,7 @@ for t, d in trio:
     add_text(s, cx + 0.24, 2.07, 3.46, 0.35, para(t, size=17, bold=True, color=PRIMARY, font=MONO))
     add_text(s, cx + 0.24, 2.52, 3.46, 1.05, para(d, size=11, color=MUTED, ls=1.16))
     cx += 4.145
-rect(s, M, 3.95, 7.1, 2.5, CARD, radius=0.05)
+rect(s, M, 3.95, 7.1, 2.7, CARD, radius=0.05)
 add_text(
     s,
     M + 0.3,
@@ -1268,7 +1372,7 @@ for txt in [
     _b_datebug,
 ]:
     yy += bullet(s, M + 0.3, yy, 6.5, txt, size=12, ls=1.15, hh=0) + 0.16
-rect(s, 7.85, 3.95, 4.93, 2.5, ACC_TINT, radius=0.05)
+rect(s, 7.85, 3.95, 4.93, 2.7, ACC_TINT, radius=0.05)
 add_text(
     s, 8.15, 4.15, 4.35, 0.3, para("Why coupon/VAT/returns", size=14.5, bold=True, color=ACC_DEEP)
 )
@@ -1306,7 +1410,7 @@ header(
     "P1",
     page=11,
     source="Sources: corpus/CROSS_TAXONOMY.md:69-86 "
-    "(join), :174 (associations) · HARNESS_INSIGHTS.md SS4",
+    "(join), :132 and :174 (associations) · HARNESS_INSIGHTS.md SS4",
 )
 stat_card(
     s,
@@ -1335,9 +1439,10 @@ stat_card(
     1.8,
     3.0,
     1.5,
-    "1.5x",
-    "Resource Abuse association with looping runtimes (OR 8.69, lift 3.21)",
-    vsize=30,
+    "lift 3.21",
+    "MAST 1.5 Unaware of Termination x TRAIL Resource Abuse: 56 of 108 sessions, "
+    "OR 8.69, q = 1.4e-18",
+    vsize=24,
 )
 stat_card(
     s,
@@ -1426,9 +1531,12 @@ notes(
     s,
     "Sources: corpus/CROSS_TAXONOMY.md:69-86 (2x2 join: both-flagged 519 (60.3%), "
     "MAST-only 157 (18.2%), TRAIL-only 70 (8.1%), both-clean 115 (13.4%); kappa 0.333; "
-    "Spearman 0.376) and :174-177 (1.5x Resource Abuse, OR 8.69, lift 3.21; 1.5x "
-    "Context Handling / Goal Deviation / Task Orchestration; 2.2x Instruction "
-    "Non-compliance), restated in HARNESS_INSIGHTS.md SS4 and trail/RESULTS.md. "
+    "Spearman 0.376), :132 and :174-177 (pair-level associations, written mode x class: "
+    "MAST 1.5 Unaware of Termination x Resource Abuse - 56 of 108 sessions, lift 3.21, "
+    "OR 8.69, q=1.4e-18. The 1.5 and 2.2 in that list are MAST mode numbers, not "
+    "multipliers: mode 1.5 also pairs with Context Handling Failures / Goal Deviation / "
+    "Task Orchestration, mode 2.2 with Instruction Non-compliance), restated in "
+    "HARNESS_INSIGHTS.md SS4-SS5 and trail/RESULTS.md. "
     "Aggregates-only floor: DECISION.md Condition 13. Presenter: Part 1.",
 )
 
@@ -1443,14 +1551,13 @@ header(
     source="Sources: HARNESS_INSIGHTS.md SS2-SS3, SS5 "
     "(R1-R5) · mastscope/RESULTS.md:18, :85 (33,889)",
 )
-stat_card(
-    s, M, 1.8, 2.87, 1.42, "33,889", "MAST annotation targets (whole corpus, gated)", vsize=25
-)
+w4 = (CW - 0.6) / 4  # four cards, 0.2in gutters
+stat_card(s, M, 1.8, w4, 1.42, "33,889", "MAST annotation targets (whole corpus, gated)", vsize=25)
 stat_card(
     s,
-    M + 3.07,
+    M + (w4 + 0.2),
     1.8,
-    2.87,
+    w4,
     1.42,
     "65.2%",
     "of MAST-ok sessions carry >=1 of the 14 failure modes (mean 2.45)",
@@ -1458,9 +1565,9 @@ stat_card(
 )
 stat_card(
     s,
-    M + 6.14,
+    M + 2 * (w4 + 0.2),
     1.8,
-    2.87,
+    w4,
     1.42,
     "79.5%",
     "of TRAIL-ok sessions carry >=1 error class (mean 2.22 labels)",
@@ -1468,12 +1575,12 @@ stat_card(
 )
 stat_card(
     s,
-    M + 9.21,
+    M + 3 * (w4 + 0.2),
     1.8,
-    2.02,
+    w4,
     1.42,
     "34.5%",
-    "task_completed=yes - two-thirds of real sessions do not land the task",
+    "task_completed=yes: 11,209 of 32,540 MAST-ok sessions (9,830 no, 11,501 no verdict)",
     vcolor=ACC_DEEP,
     vsize=25,
 )
@@ -1487,8 +1594,8 @@ _b_interactive = (
     "(1.91 labels/session)."
 )
 _b_loopregime = (
-    "Vault / rollout / automation lanes: 0-42% completion with Step Repetition at "
-    "72.6-91.7% - the loop regime."
+    "Vault / rollout / automation lanes: 0-42% completion (vm-backup aside, at 66%) with "
+    "Step Repetition at 72.6-91.7% - the loop regime."
 )
 _b_rootcause = (
     "Root cause shares: Reasoning 58.5% vs System Execution 23.0% of TRAIL labels; "
@@ -1526,7 +1633,8 @@ for tag, txt in recs:
 notes(
     s,
     "Sources: HARNESS_INSIGHTS.md SS2-SS3 (65.2% / mean 2.45; 79.5% / mean 2.22; "
-    "34.5% completion; two regimes 71% @ 1.91 labels/session vs 0-42% @ 72.6-91.7% "
+    "34.5% completion = 11,209 yes / 9,830 no / 11,501 no verdict of 32,540; two "
+    "regimes 71% @ 1.91 labels/session vs 0-42% (except vm-backup, 66%) @ 72.6-91.7% "
     "Step Repetition; Reasoning 58.5% / System Execution 23.0%; HIGH impact 38.9%), "
     "SS5 lines 145-192 (R1-R5). Corpus base: mastscope/RESULTS.md:18 and :85 (33,889 "
     "annotation targets). Privacy: aggregates only, n<5 suppressed (HARNESS_INSIGHTS.md "
@@ -1538,10 +1646,10 @@ s = slide()
 header(
     s,
     "INSTRUMENT HONESTY",
-    "Rankings, not rates - and gates that reject their own judge",
+    "Rankings, not rates - and a gate that rejected its own taxonomy",
     "P2",
     page=13,
-    source="Sources: trail/fullrun/sensitivity.md:161-163 · "
+    source="Sources: trail/RESULTS.md:135 (restating fullrun/sensitivity.md) · "
     "mastscope/RESULTS.md:335-336 · DECISION.md SS9, Condition 12",
 )
 rect(s, M, 1.85, 5.98, 2.3, CARD, radius=0.05)
@@ -1560,18 +1668,24 @@ add_text(
     5.38,
     1.45,
     para(
-        "The corpus-wide TRAIL class-share verdict at full N: 5/5 top-5 class shares and "
-        "3/3 impact shares fall OUTSIDE the bootstrap 95% CI of the previous snapshot "
-        "(L1 distance 0.4898 vs 0.0861). Per-class rates are directional; the RANKING "
-        "of top classes is the robust part.",
-        size=12,
+        "The corpus-wide TRAIL class-share verdict: 5/5 top-5 class shares and 3/3 "
+        "impact shares of the earlier snapshot fall OUTSIDE the bootstrap 95% CI "
+        "computed at full N (L1 distance 0.4898, vs 0.0861 between the two earlier "
+        "snapshots). Per-class rates are directional; the RANKING of top classes is the "
+        "robust part.",
+        size=13,
         color=TEXT,
         ls=1.2,
     ),
 )
 rect(s, 6.8, 1.85, 5.98, 2.3, CARD, radius=0.05)
 add_text(
-    s, 7.1, 2.07, 5.38, 0.35, para("A gate that rejected itself", size=16, bold=True, color=PRIMARY)
+    s,
+    7.1,
+    2.07,
+    5.38,
+    0.35,
+    para("A gate that rejected its own taxonomy", size=16, bold=True, color=PRIMARY),
 )
 add_text(
     s,
@@ -1580,11 +1694,11 @@ add_text(
     5.38,
     1.45,
     para(
-        "AdaMAST head-to-head (520-session stratified sample): agreement kappa 0.315 vs "
-        "the kappa >= 0.75 bar -> review_required. The comparison is reported as "
-        "SELF-REJECTED - a negative result we keep, not hide. Taxonomy overlap with "
-        "MAST-14: Jaccard 0.150 (their published 0.14).",
-        size=12,
+        "AdaMAST head-to-head (520-session stratified sample): its own agreement gate "
+        "scored kappa 0.315 against the kappa >= 0.75 bar -> review_required. The tool "
+        "rejected its own induced taxonomy - a negative result we keep, not hide. "
+        "Overlap with MAST-14: Jaccard 0.150 (their published 0.14).",
+        size=13,
         color=TEXT,
         ls=1.2,
     ),
@@ -1597,7 +1711,7 @@ kv_rows(
     [
         (
             "Why we report confidence intervals",
-            "Every pass^k tonight is a point estimate from ONE sweep (seed 300, k=4); no "
+            "Every pass^k in this deck is a point estimate from ONE sweep (seed 300, k=4); no "
             "cross-model delta becomes a model-ranking claim until the same-version "
             "rerun lands with bootstrap CIs (Condition 3) and the discrimination pilot "
             "(Condition 4).",
@@ -1609,16 +1723,19 @@ kv_rows(
             "anchor a claim (SS9 small-cell scan: 142 table cells flagged).",
         ),
     ],
-    lead_size=14.5,
-    desc_size=12,
-    gap=0.22,
+    lead_size=15,
+    desc_size=13,
+    gap=0.3,
 )
 notes(
     s,
-    "Sources: trail/fullrun/sensitivity.md:161-163 ('VERDICT AT FULL N': 5/5 + 3/3 "
-    "outside CI, L1(C,D)=0.4898 vs L1(B,C)=0.0861), restated in trail/RESULTS.md and "
-    "README.md:13 (Condition 12). AdaMAST: mastscope/RESULTS.md SS9 (lines 329-338): "
-    "kappa 0.315 / coverage 0.969 -> review_required; Jaccard 0.150 vs published 0.14. "
+    "Sources: trail/RESULTS.md:135 and README.md:13, restating trail/fullrun/"
+    "sensitivity.md (not in the public repo): 5/5 top-5 class shares and 3/3 impact "
+    "shares at snapshot C fall outside the bootstrap 95% CI of D, the full-N "
+    "single-model batch; L1(C,D)=0.4898 vs L1(B,C)=0.0861 (Condition 12). AdaMAST: "
+    "mastscope/RESULTS.md SS9 (lines 329-338) - kappa 0.315 / coverage 0.969 -> "
+    "review_required, Jaccard 0.150 vs published 0.14; the 0.75 target is stated in "
+    "mastscope/fullrun/adamast_comparison.md:10. "
     "Small-cell scan + CI policy: DECISION.md SS9. Presenter: Part 2.",
 )
 
@@ -1650,7 +1767,7 @@ for v, d in design:
 kv_rows(
     s,
     M,
-    4.0,
+    3.95,
     7.0,
     [
         (
@@ -1673,16 +1790,16 @@ kv_rows(
     ],
     lead_size=14,
     desc_size=11.5,
-    gap=0.18,
+    gap=0.14,
 )
-rect(s, 7.85, 4.0, 4.93, 2.5, ACC_TINT, radius=0.05)
+rect(s, 7.85, 3.95, 4.93, 2.5, ACC_TINT, radius=0.05)
 add_text(
-    s, 8.15, 4.2, 4.35, 0.3, para("Multiplicity discipline", size=14, bold=True, color=ACC_DEEP)
+    s, 8.15, 4.15, 4.35, 0.3, para("Multiplicity discipline", size=14, bold=True, color=ACC_DEEP)
 )
 add_text(
     s,
     8.15,
-    4.6,
+    4.55,
     4.35,
     1.7,
     para(
@@ -1762,31 +1879,35 @@ add_text(
     ),
 )
 layers = [
-    ("L1", "offline gold-replay - the recorded gold interaction, 10/10 PASS exit 0, zero keys"),
+    (
+        "L1",
+        "offline gold-replay - reference trajectories replayed through the harness's own "
+        "evaluator, 10/10 checks PASS, exit 0, zero keys",
+    ),
     ("L2", "recorded fallback - full demo video + terminal transcript, inventoried in the repo"),
     ("L3", "static artifacts - printed RESULTS tables, VERIFY OK gate receipts, pass^k slides"),
 ]
 yy = 1.85
 for tag, txt in layers:
-    rect(s, 6.8, yy, 5.98, 1.38, CARD, radius=0.06)
-    chip(s, 7.1, yy + 0.42, 0.52, tag, fsize=14, radius=0.26)
+    rect(s, 6.8, yy, 5.98, 1.2, CARD, radius=0.06)
+    chip(s, 7.1, yy + 0.34, 0.52, tag, fsize=14, radius=0.26)
     add_text(
         s,
         7.82,
-        yy + 0.2,
+        yy + 0.1,
         4.7,
         1.0,
         para(txt, size=12.5, color=TEXT, ls=1.18),
         anchor=MSO_ANCHOR.MIDDLE,
     )
-    yy += 1.51
-rect(s, 6.8, 6.4, 5.98, 0.5, ACC_TINT, radius=0.14)
+    yy += 1.33
+rect(s, 6.8, 5.85, 5.98, 0.6, ACC_TINT, radius=0.14)
 add_text(
     s,
     7.0,
-    6.4,
+    5.85,
     5.58,
-    0.5,
+    0.6,
     para(
         "Every layer rehearsed once in weeks 11-13; the live demo runs only if the probe passes.",
         size=11,
@@ -1814,13 +1935,13 @@ header(
     page=16,
     source="Sources: DECISION.md Conditions 6-7, SS5.4, SS6 (provenance table) · AI_USAGE.md",
 )
-rect(s, M, 1.85, 5.98, 2.2, CARD, radius=0.05)
+rect(s, M, 1.85, 5.98, 2.6, CARD, radius=0.05)
 add_text(
     s, M + 0.3, 2.05, 5.38, 0.3, para("The two cost paths", size=14.5, bold=True, color=PRIMARY)
 )
 rows = [
     ("Path", "Cost", "Scope"),
-    ("$0 free-tier (proven)", "$0", "already carried the full 8-domain x k=4 GLM sweep"),
+    ("$0 free-tier (proven)", "$0", "already carried the full GLM sweep (8 domains x k=4)"),
     ("Paper-protocol pilot", "~$300-400", "gpt-4.1 rates, >=2 frontier models x 3 seeds"),
 ]
 gt = s.shapes.add_table(3, 3, Inches(M + 0.3), Inches(2.45), Inches(5.38), Inches(1.4)).table
@@ -1855,16 +1976,16 @@ for ri, row in enumerate(rows):
 add_text(
     s,
     M + 0.3,
-    3.95,
-    5.38,
-    0.3,
+    3.98,
+    5.5,
+    0.36,
     para(
-        "budget ownership in USD by funding instrument and named payer (HUMAN-REQUIRED)",
+        "USD budget ownership by funding instrument and named payer (HUMAN-REQUIRED)",
         size=10,
         color=MUTED,
     ),
 )
-rect(s, 6.8, 1.85, 5.98, 2.2, CARD, radius=0.05)
+rect(s, 6.8, 1.85, 5.98, 2.6, CARD, radius=0.05)
 add_text(s, 7.1, 2.05, 5.38, 0.3, para("Framing discipline", size=14.5, bold=True, color=PRIMARY))
 yy = 2.45
 _b_nokey = (
@@ -1885,16 +2006,16 @@ for txt in [
     _b_pricemap,
 ]:
     yy += bullet(s, 7.1, yy, 5.38, txt, size=11.5, ls=1.15, hh=0) + 0.13
-rect(s, M, 4.25, CW, 2.2, CARD, radius=0.05)
+rect(s, M, 4.63, CW, 2.19, CARD, radius=0.05)
 add_text(
     s,
     M + 0.3,
-    4.45,
+    4.81,
     CW - 0.6,
     0.3,
     para("Provenance pack - exists before week 3", size=14.5, bold=True, color=PRIMARY),
 )
-yy = 4.85
+yy = 5.2
 _b_aiusage = (
     "AI_USAGE.md per the lab standard: full AI-involvement inventory for every asset "
     "(harness runs, dossiers, this deck)."
@@ -1914,7 +2035,7 @@ for txt in [
     _b_disclose,
     _b_scrub,
 ]:
-    yy += bullet(s, M + 0.3, yy, CW - 0.6, txt, size=12, ls=1.15, hh=0) + 0.14
+    yy += bullet(s, M + 0.3, yy, CW - 0.6, txt, size=11.5, ls=1.15, hh=0) + 0.12
 notes(
     s,
     "Sources: DECISION.md Condition 6 ($300-400 paper-protocol pilot vs proven $0 "
@@ -2040,7 +2161,7 @@ add_text(
     anchor=MSO_ANCHOR.MIDDLE,
 )
 add_text(s, M, 0.6, CW - 3.4, 0.3, para("CLOSE", size=12, bold=True, color=ACCENT))
-add_text(
+set_title(
     s, M, 1.0, CW, 0.7, para("The evaluation-of-evaluation arc", size=34, bold=True, color=ON_DARK)
 )
 rect(s, M, 1.95, 5.98, 2.5, CARD_DARK, line=LINE_DARK, radius=0.06)
