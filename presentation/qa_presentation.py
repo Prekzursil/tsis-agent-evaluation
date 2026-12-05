@@ -36,6 +36,7 @@ from pptx import Presentation
 from pptx.dml.fill import FillFormat
 from pptx.enum.dml import MSO_FILL
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.shapes.autoshape import Shape
 from pptx.shapes.base import BaseShape
 from pptx.shapes.graphfrm import GraphicFrame
@@ -66,7 +67,17 @@ _BOLD_UNITS = (
 )
 _W_REG = dict(zip(_ASCII, map(int, _REG_UNITS.split()), strict=True))
 _W_BOLD = dict(zip(_ASCII, map(int, _BOLD_UNITS.split()), strict=True))
-_W_EXTRA = {"—": 1000, "–": 556, "§": 556, "·": 333}
+_W_EXTRA = {
+    "—": 1000,
+    "–": 556,
+    "§": 556,
+    "·": 333,
+    "\u00a0": 278,  # no-break space
+    "→": 1000,
+    "≥": 549,
+    "≤": 549,
+    "×": 584,
+}
 MONO_ADV = 600
 LINE_EM = 1.2  # line pitch at single spacing, in em (measured in a LibreOffice render)
 
@@ -128,22 +139,8 @@ def _char_width(ch: str, size: float, bold: bool, font: str) -> float:
     return units / 1000 * size / 72
 
 
-def _measure_paragraph(p: _Paragraph, frame_w: float, wrap: bool) -> tuple[float, float]:
-    """(height, widest line) in inches of one paragraph in a `frame_w`-inch frame."""
-    glyphs: list[tuple[str, float]] = []  # every character with its advance width
-    size_max = 0.0
-    for r in p.runs:
-        size = r.font.size.pt if r.font.size else 14.0
-        size_max = max(size_max, size)
-        for ch in r.text:
-            glyphs.append((ch, _char_width(ch, size, bool(r.font.bold), r.font.name or SANS)))
-    if not glyphs:
-        return 0.14, 0.0
-    spacing = p.line_spacing if isinstance(p.line_spacing, float) else 1.0
-    pitch = size_max * LINE_EM * spacing / 72
-    extra = p.space_after.pt if p.space_after else 0.0
-    extra += p.space_before.pt if p.space_before else 0.0
-
+def _wrap_glyphs(glyphs: list[tuple[str, float]], frame_w: float, wrap: bool) -> tuple[int, float]:
+    """(lines, widest line) of one run of characters between manual line breaks."""
     words: list[tuple[float, float]] = []  # each word's width, then the space after it
     cur = 0.0
     for ch, adv in glyphs:
@@ -166,7 +163,40 @@ def _measure_paragraph(p: _Paragraph, frame_w: float, wrap: bool) -> tuple[float
             lines += 1
             line_w = word_w
         gap = space_w
-    widest = max(widest, line_w or 0.0)
+    return lines, max(widest, line_w or 0.0)
+
+
+def _measure_paragraph(p: _Paragraph, frame_w: float, wrap: bool) -> tuple[float, float]:
+    """(height, widest line) in inches of one paragraph in a `frame_w`-inch frame.
+
+    A manual line break (<a:br/>, Shift+Enter) starts a new line, as in the renderers.
+    """
+    segments: list[list[tuple[str, float]]] = [[]]  # characters + advance widths per line
+    size_max = 0.0
+    runs = iter(p.runs)
+    for child in p._p.content_children:
+        if child.tag == qn("a:br"):
+            segments.append([])
+            continue
+        if child.tag != qn("a:r"):
+            continue
+        r = next(runs)
+        size = r.font.size.pt if r.font.size else 14.0
+        size_max = max(size_max, size)
+        for ch in r.text:
+            segments[-1].append((ch, _char_width(ch, size, bool(r.font.bold), r.font.name or SANS)))
+    if not any(segments):
+        return 0.14, 0.0
+    spacing = p.line_spacing if isinstance(p.line_spacing, float) else 1.0
+    pitch = size_max * LINE_EM * spacing / 72
+    extra = p.space_after.pt if p.space_after else 0.0
+    extra += p.space_before.pt if p.space_before else 0.0
+
+    lines, widest = 0, 0.0
+    for glyphs in segments:
+        n, w = _wrap_glyphs(glyphs, frame_w, wrap)
+        lines += n
+        widest = max(widest, w)
     return lines * pitch + extra / 72, widest
 
 
