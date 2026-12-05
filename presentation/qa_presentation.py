@@ -1,14 +1,16 @@
-"""QA deck.pptx: measured text fit, collisions, shapes in bounds, leftover placeholders.
+"""QA presentation.pptx: measured text fit, collisions, shapes in bounds, leftover placeholders.
 
 Usage:
-    python qa_deck.py [path-to-deck.pptx]
+    python qa_presentation.py [path-to-presentation.pptx]
 
-Exit code is 0 when no issues are found, 1 otherwise (CI-friendly). The deck
-path defaults to ``deck.pptx`` next to this script. Import-safe: ``audit_deck``
-is the reusable entry point and ``main(argv)`` never runs on import.
+Exit code is 0 when no issues are found, 1 otherwise (CI-friendly). The path
+defaults to ``presentation.pptx`` next to this script. Import-safe:
+``audit_presentation`` is the reusable entry point and ``main(argv)`` never runs on
+import.
 
 Text is measured, not estimated: every paragraph is word-wrapped with Arial's
-real advance widths (the deck is set in Arial + Courier New, see build_deck.py),
+real advance widths (the slides are set in Arial + Courier New, see
+build_presentation.py),
 which gives the rectangle the text actually occupies. Each rectangle is then
 checked against the slide, the card it sits in, and everything around it:
 
@@ -46,7 +48,7 @@ SW, SH = 13.333, 7.5
 SANS, MONO = "Arial", "Courier New"
 
 # Arial advance widths in 1/1000 em for ASCII 32-126 (regular, then bold) - the same
-# tables build_deck.py lays the deck out with. Courier New is fixed-pitch at 600.
+# tables build_presentation.py lays the slides out with. Courier New is fixed-pitch at 600.
 _ASCII = "".join(chr(c) for c in range(32, 127))
 _REG_UNITS = (
     "278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 "
@@ -318,8 +320,8 @@ def _check_layout(
                 issues.append(f"slide {sidx}: '{a.label}' overlaps '{b.label}'")
 
 
-def audit_deck(path: str | Path) -> tuple[int, list[str]]:
-    """Audit the deck at `path`; return (slide_count, issues)."""
+def audit_presentation(path: str | Path) -> tuple[int, list[str]]:
+    """Audit the presentation at `path`; return (slide_count, issues)."""
     prs = Presentation(str(path))
     issues: list[str] = []
     slides: list[Slide] = list(prs.slides)
@@ -334,9 +336,9 @@ def audit_deck(path: str | Path) -> tuple[int, list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    path = Path(argv[0]) if argv else Path(__file__).resolve().parent / "deck.pptx"
-    slides, issues = audit_deck(path)
-    print(f"deck: {path.name} - slides: {slides}")
+    path = Path(argv[0]) if argv else Path(__file__).resolve().parent / "presentation.pptx"
+    slides, issues = audit_presentation(path)
+    print(f"presentation: {path.name} - slides: {slides}")
     if issues:
         print(f"{len(issues)} issue(s):")
         for it in issues:
