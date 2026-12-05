@@ -15,7 +15,7 @@ Course project for **TSIS (Topici Speciale în Inginerie Software)**, FMI Master
 ## Key artifacts
 
 - **`DECISION.md`** — council verdict, 14-week plan, conditions, xlsx-ready registration lines
-- **`corpus/CROSS_TAXONOMY.md`** — MAST-14 × TRAIL-20 cross-taxonomy study (unpublished; both-flag 60.3%, Resource-Abuse 1.5× above independence)
+- **`corpus/CROSS_TAXONOMY.md`** — MAST-14 × TRAIL-20 cross-taxonomy study (unpublished; both-flag 60.3%; MAST mode 1.5 × Resource Abuse at lift 3.21, i.e. 3.21× above independence)
 - **`mastscope/fullrun/adamast_comparison.md`** — AdaMAST vs fixed MAST-14 (Jaccard 0.150; AdaMAST's own agreement gate rejected its induced taxonomy)
 - **`tau2-bench/UPSTREAM_DOCS_ERRATA.md`** + `ISSUE_DRAFT.md` — documentation errors found and filed upstream
 - **`INTEGRITY.md`** — zero-corruption audit of all 124,327 corpus records
