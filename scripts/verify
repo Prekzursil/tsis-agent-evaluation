@@ -24,9 +24,8 @@ cd "$ROOT_DIR"
 "$PYTHON_BIN" -m basedpyright
 
 # Compile-check every tracked .py, one file at a time so a failure names
-# itself (same policy as the tsis-ci workflow; note CI legs run py3.10,
-# py3.12 and py3.15 — run with a 3.10 interpreter to catch version-specific
-# syntax).
+# itself (same policy as the tsis-ci workflow; note CI legs run py3.15 on
+# ubuntu and windows — run with a 3.15 interpreter to match them).
 git ls-files '*.py' | while IFS= read -r f; do
   "$PYTHON_BIN" -m py_compile "$f"
 done
