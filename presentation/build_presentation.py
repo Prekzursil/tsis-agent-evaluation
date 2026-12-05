@@ -1,6 +1,6 @@
-"""Build deck.pptx — TSIS 3-in-1 course presentation (16:9, 18 slides, two presenter parts).
+"""Build presentation.pptx — the TSIS 3-in-1 course presentation (16:9, 18 slides, two parts).
 
-Blueprint: DECISION.md §11 (owner decision 2026-11-02) — one deck intermingling the
+Blueprint: DECISION.md §11 (owner decision 2026-11-02) — one presentation that mixes the
 findings of all three lanes, anchored on tau2-bench. Slide order follows §11.3's
 18-slide two-presenter outline; Part 1 = Andrei Mihai VISALON + Antonio LIPAN,
 Part 2 = Victor MURA + Natalia MOROZ. Every measured number is quoted verbatim from
@@ -10,7 +10,7 @@ Method follows the tss course builder: asphalt/slate/amber palette, sandwich
 structure (dark cover/close, light content), rounded cards + numbered chips,
 source line per slide.
 
-Portability: the deck is set in Arial + Courier New. Both ship with Office and
+Portability: the slides are set in Arial + Courier New. Both ship with Office and
 have metric-compatible stand-ins elsewhere (Liberation Sans/Mono, Arimo/Cousine),
 so lines break in the same places wherever one of them is installed - unlike
 Segoe UI + Consolas, which only Windows has. Wrapping is measured from Arial's
@@ -33,7 +33,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "deck.pptx")
+OUT = os.path.join(HERE, "presentation.pptx")
 
 # ---------------- palette / fonts ----------------
 BG_DARK = RGBColor.from_string("141821")  # asphalt near-black
@@ -56,7 +56,7 @@ SANS = "Arial"
 MONO = "Courier New"
 
 # Arial advance widths in 1/1000 em for ASCII 32-126 (regular, then bold), plus the
-# few non-ASCII characters the deck uses. Courier New is fixed-pitch at 600.
+# few non-ASCII characters the slides use. Courier New is fixed-pitch at 600.
 _ASCII = "".join(chr(c) for c in range(32, 127))
 _REG_UNITS = (
     "278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 "
@@ -100,10 +100,10 @@ prs.core_properties.title = "Evaluating Agent Evaluation - TSIS 3-in-1"
 prs.core_properties.author = "VISALON · LIPAN · MURA · MOROZ (TSIS, FMI Master IS 2026-2027)"
 # the python-pptx template ships its own author and 2013 dates; replace them (a fixed
 # date keeps the build reproducible - bump it when the content changes)
-DECK_DATE = dt.datetime(2026, 12, 5)
+BUILD_DATE = dt.datetime(2026, 12, 5)
 prs.core_properties.last_modified_by = prs.core_properties.author
-prs.core_properties.created = prs.core_properties.modified = DECK_DATE
-prs.core_properties.comments = "Built by presentation/build_deck.py"
+prs.core_properties.created = prs.core_properties.modified = BUILD_DATE
+prs.core_properties.comments = "Built by presentation/build_presentation.py"
 
 
 # ---------------- text measurement ----------------
@@ -246,7 +246,7 @@ def rect(s, x, y, w, h, fill, line=None, radius=None, shape=MSO_SHAPE.ROUNDED_RE
         try:
             sp.adjustments[0] = radius
         except Exception as exc:  # best-effort styling: some shapes expose no slot
-            print(f"build_deck: corner radius not applied: {exc!r}")
+            print(f"build_presentation: corner radius not applied: {exc!r}")
     return sp
 
 
@@ -497,8 +497,8 @@ notes(
     "Sources: DECISION.md SS11 (3-in-1 blueprint, owner decision 2026-11-02) and SS1 "
     "(verdict table). Evidence counts: tau2-bench/RESULTS.md:29 (2,344 GLM sims) and "
     ":187 (2,852 grok sims); mastscope/RESULTS.md:18,85 (33,889 annotation targets). "
-    "Presenter split fixed for this deck: Part 1 = Andrei Mihai VISALON + Antonio LIPAN, "
-    "Part 2 = Victor MURA + Natalia MOROZ.",
+    "Presenter split fixed for this presentation: Part 1 = Andrei Mihai VISALON + "
+    "Antonio LIPAN, Part 2 = Victor MURA + Natalia MOROZ.",
 )
 
 # ================= SLIDE 2 — the dual-control problem (P1) =================
@@ -920,7 +920,7 @@ hairline(s, 8.15, 5.02, 4.35)
 yy = 5.2
 for txt in [
     "Fell back honestly: its corpus half is private journals (no teammate access).",
-    "Every TRAIL number in this deck is either the public gold set or a published aggregate.",
+    "Every TRAIL number on these slides is either the public gold set or a published aggregate.",
 ]:
     yy += bullet(s, 8.15, yy, 4.35, txt, size=11, ls=1.12, hh=0) + 0.13
 notes(
@@ -1038,12 +1038,14 @@ notes(
     "Source: trail/fullrun_hierarchical_judge.md - three-row table at lines 81-83 "
     "(wF1 / location / joint: 0.3683/0.2472/0.0905, 0.4920/0.3858/0.2065, "
     "0.4489/0.5406/0.2190), effects at lines 103-104 (location +0.1547, p=1.1e-08, "
-    "65/9; joint +0.0125, p=0.80, 40/25). Model share of the lift, recomputed from the "
-    "table: (0.2065 - 0.0905) / (0.2190 - 0.0905) = 0.1160 / 0.1285 = 90.3%. The source "
-    "text (line 125) and DECISION.md (Condition 11, finding F5) word this share as ~93%, "
-    "which the table does not reproduce; the slide states the recomputed figure. Public "
-    "gold set: repo/benchmarking/data/{GAIA,SWE Bench}. Condition 11: DECISION.md SS4. "
-    "Presenter: Part 1.",
+    "65/9; joint +0.0125, p=0.80, 40/25). Model share of the lift, from the table: "
+    "(0.2065 - 0.0905) / (0.2190 - 0.0905) = 0.1160 / 0.1285 = 90.3% of the absolute "
+    "gain. The source text (line 125) and DECISION.md (Condition 11, finding F5) say "
+    "~93%, which matches the same split on a multiplicative scale: joint accuracy "
+    "goes x2.2818 with the model alone and x2.4199 in total, and ln(2.2818) / "
+    "ln(2.4199) = 93.3%. Both read the same three numbers; the slide states the plain "
+    "share of the gain. Public gold set: repo/benchmarking/data/{GAIA,SWE Bench}. "
+    "Condition 11: DECISION.md SS4. Presenter: Part 1.",
 )
 
 # ================= SLIDE 7 — why location improves (P1) =================
@@ -1246,7 +1248,7 @@ add_text(
     para(
         "Finding F5: chunked judging fixes LOCATION, not category agreement; ~90% of "
         "the joint gain is the model. It is quotable only with the control attached - "
-        "that discipline is why the deck shows all three rows on slide 6, always.",
+        "that discipline is why slide 6 shows all three rows, always.",
         size=12.5,
         color=TEXT,
         ls=1.2,
@@ -1260,8 +1262,9 @@ notes(
     "103-107. Macro-F1 (line 111): hierarchical 0.391 vs 0.297 for the flat glm/ultra "
     "artifact - no macro-F1 is recorded for the same-model flat control, so this pair "
     "mixes model and architecture. F5 status + Condition 11: DECISION.md SS10.3, "
-    "SS4; F5 is worded there with ~93% for the model share, and the summary card uses "
-    "the 90.3% recomputed from the table (see the notes of slide 6). Presenter: Part 2.",
+    "SS4; F5 is worded there with ~93% for the model share, the multiplicative-scale "
+    "figure, and the summary card uses the plain share of the gain, 90.3% (see the "
+    "notes of slide 6). Presenter: Part 2.",
 )
 
 # ================= SLIDE 9 — contributions preview (P2) =================
@@ -1715,7 +1718,7 @@ kv_rows(
     [
         (
             "Why we report confidence intervals",
-            "Every pass^k in this deck is a point estimate from ONE sweep (seed 300, k=4); no "
+            "Every pass^k on these slides is a point estimate from ONE sweep (seed 300, k=4); no "
             "cross-model delta becomes a model-ranking claim until the same-version "
             "rerun lands with bootstrap CIs (Condition 3) and the discrimination pilot "
             "(Condition 4).",
@@ -2022,7 +2025,7 @@ add_text(
 yy = 5.2
 _b_aiusage = (
     "AI_USAGE.md per the lab standard: full AI-involvement inventory for every asset "
-    "(harness runs, dossiers, this deck)."
+    "(harness runs, dossiers, this presentation)."
 )
 _b_disclose = (
     "Disclosure: custom e-commerce VAT/coupon rules derive from the team's own "
@@ -2138,7 +2141,7 @@ add_text(
     0.3,
     para(
         "Every mitigation is a numbered condition in DECISION.md SS4 - the plan and the "
-        "deck share one spine.",
+        "presentation share one spine.",
         size=11.5,
         color=MUTED,
     ),

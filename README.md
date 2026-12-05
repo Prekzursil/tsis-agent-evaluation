@@ -14,6 +14,7 @@ Course project for **TSIS (Topici Speciale în Inginerie Software)**, FMI Master
 
 ## Key artifacts
 
+- **`presentation/`** — the 18-slide presentation (`presentation.pptx`, built by `build_presentation.py`); **`TSIS_Project_101`** (DOCX + PDF), a four-page briefing for the team, start here; `TSIS_Project_Documentation` (DOCX + PDF), the slide-by-slide companion
 - **`DECISION.md`** — council verdict, 14-week plan, conditions, xlsx-ready registration lines
 - **`corpus/CROSS_TAXONOMY.md`** — MAST-14 × TRAIL-20 cross-taxonomy study (unpublished; both-flag 60.3%; MAST mode 1.5 × Resource Abuse at lift 3.21, i.e. 3.21× above independence)
 - **`mastscope/fullrun/adamast_comparison.md`** — AdaMAST vs fixed MAST-14 (Jaccard 0.150; AdaMAST's own agreement gate rejected its induced taxonomy)

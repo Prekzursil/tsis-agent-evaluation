@@ -2,7 +2,7 @@
 #
 # The QZP lean gate installs this file before its type lane, so every import
 # the sources and the suite declare (scipy at runtime, pytest in the test
-# files) and the presentation builder declare (python-pptx for the deck) resolves
+# files) and the presentation builder declare (python-pptx for the slides) resolves
 # under basedpyright --warnings — the gate's bar is zero
 # errors AND zero warnings, and an unresolvable import is a warning. 'pip
 # install .' cannot serve that role here: the tree is a multi-top-level

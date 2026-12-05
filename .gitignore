@@ -113,7 +113,7 @@ _audit/**/__pycache__/
 # (provider-claims.json, work/, .venv, repo/ upstream clone, results dirs,
 #  annotation/try_env_keys.py stay untracked by the blanket '*' rule above)
 
-# ── TSIS 3-in-1 presentation deck (builder + audit + built artifact) ──
+# ── TSIS 3-in-1 presentation (builder + audit + built file + team documents) ──
 !presentation/
 !presentation/**
 # … but never bytecode caches
