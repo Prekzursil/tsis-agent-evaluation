@@ -15,9 +15,10 @@ have metric-compatible stand-ins elsewhere (Liberation Sans/Mono, Arimo/Cousine)
 so lines break in the same places wherever one of them is installed - unlike
 Segoe UI + Consolas, which only Windows has. Wrapping is measured from Arial's
 real advance widths (text_width / wrap_lines below), not estimated from a
-per-character average, and was checked by rendering every slide in LibreOffice.
-Shapes carry no theme style reference and text boxes do not auto-resize, so a
-renderer has no theme shadow to add and no box to resize.
+per-character average, and was checked by rendering every slide in LibreOffice and,
+on 2026-12-05, in PowerPoint 2021, where every text frame was measured against its
+box (no overflow on any slide). Shapes carry no theme style reference and text boxes
+do not auto-resize, so a renderer has no theme shadow to add and no box to resize.
 """
 
 from __future__ import annotations
@@ -410,7 +411,7 @@ add_text(
     M,
     2.25,
     CW,
-    0.6,
+    0.72,
     para(
         "Reproducing & extending tau2-bench, auditing its judge, "
         "and cross-examining two failure taxonomies",
@@ -1267,15 +1268,16 @@ notes(
     "notes of slide 6). Presenter: Part 2.",
 )
 
-# ================= SLIDE 9 — contributions preview (P2) =================
+# ================= SLIDE 9 — contributions: version 1 built (P2) =================
 s = slide()
 header(
     s,
-    "THE SEMESTER'S BUILD · PREVIEW",
-    "Two measured gaps, two contributions that close them",
+    "THE SEMESTER'S BUILD · STATUS",
+    "Two measured gaps, two contributions - v1 built",
     "P2",
     page=9,
-    source="Sources: DECISION.md SS3-SS4 (plan + conditions) · tau2-bench/RESULTS.md:66 (F2)",
+    source="Sources: DECISION.md SS3-SS4 · tau2-bench/RESULTS.md:66 (F2) · "
+    "poc/ecommerce4/README.md · AI_USAGE.md row 17",
 )
 cards = [
     (
@@ -1283,20 +1285,20 @@ cards = [
         "The inherited estate is 14 hand-written custom tasks derived from our own "
         "momentstudio codebase - the council ruled they do not clear the novelty bar "
         "as a semester contribution.",
-        "Contribution I - the generator",
-        "Compositional {f_init, f_sol, f_assert} coupon/VAT/returns task generator with "
-        "automatic solvability verification; at least 100 generated tasks passing the "
-        "harness's full validation (Condition 1).",
+        "Contribution I - the generator (v1 built)",
+        "taskgen: {f_init, f_sol, f_assert} coupon/VAT/returns issues, 14 in 5 groups; "
+        "120 generated tasks, each proven solvable before it is written; the harness's "
+        "own validation passes 728/728 (Condition 1).",
     ),
     (
         "Gap 2 - dual-control (measured)",
         "On ecommerce_poc all 3 failing units fail the same way: the agent never guides "
         "the user to the user-side write (update_saved_address, update_saved_vat_id) - "
         "the dual-control signature failure (F2, RESULTS.md:66).",
-        "Contribution II - shopper-app tools",
-        "User-side tools (apply coupon in cart, pay VAT difference, scan receipt, open "
-        "return portal) + user_db mirroring customer-visible state - true dual control "
-        "(weeks 7-8).",
+        "Contribution II - shopper-app tools (v1 built)",
+        "8 customer-side tools on the shopping app's own database (apply coupon in cart, "
+        "pay VAT difference, scan receipt, open return portal); 113 of the 120 tasks "
+        "need the customer to act - true dual control.",
     ),
 ]
 cx = M
@@ -1309,40 +1311,67 @@ for g_title, g_desc, c_title, c_desc in cards:
     add_text(s, cx + 0.3, 4.82, 5.38, 0.3, para(c_title, size=14.5, bold=True, color=ACC_DEEP))
     add_text(s, cx + 0.3, 5.2, 5.38, 1.05, para(c_desc, size=12.5, color=TEXT, ls=1.18))
     cx += 6.25
+rect(s, M, 6.55, CW, 0.4, CARD, radius=0.2)
+add_text(
+    s,
+    M + 0.3,
+    6.55,
+    CW - 0.6,
+    0.4,
+    para(
+        runs=[
+            ("Disclosure: ", dict(bold=True, color=ACC_DEEP)),
+            (
+                "version 1 of both was written by an AI workflow at the owner's request "
+                "(AI_USAGE.md row 17); no model has run on it yet.",
+                dict(color=TEXT),
+            ),
+        ],
+        size=11.5,
+    ),
+    anchor=MSO_ANCHOR.MIDDLE,
+)
 notes(
     s,
     "Sources: DECISION.md SS2 (novelty-critic adjudication -> Condition 1), SS3 weeks "
     "5-8 (generator + shopper-app tools), tau2-bench/RESULTS.md:66 (dual-control "
     "signature failure on ecommerce_poc, finding F2), provenance SS6 (momentstudio "
-    "derivation disclosure). Presenter: Part 2.",
+    "derivation disclosure). Status: version 1 of both exists since 2026-12-05 - "
+    "taskgen/ and tau2-bench/poc/ecommerce4/ (README there: 14 issues in 5 groups, 120 "
+    "tasks, 728/728 harness checks on v2.0.0 @ cc1df47; 11 agent tools, 8 customer "
+    "tools, 113 of 120 tasks need the customer to act). It was written by an AI "
+    "workflow at the owner's request (AI_USAGE.md row 17) - say so; never present it "
+    "as hand-written by the team. Open: no model has run on it, so no calibration; "
+    "the pilot (Condition 4, slide 14) and the human audit (Condition 5). Presenter: "
+    "Part 2.",
 )
 
 # ================= SLIDE 10 — generator design (P1) =================
 s = slide()
 header(
     s,
-    "CONTRIBUTION I · GENERATOR DESIGN",
-    "Three functions, one verifier, at least 100 validated tasks",
+    "CONTRIBUTION I · GENERATOR (VERSION 1, BUILT)",
+    "Three functions, five checks, 120 validated tasks",
     "P1",
     page=10,
-    source="Sources: DECISION.md SS3 weeks 5-6 + Condition 1 · telecom "
-    "manager.py:197 pattern · RESULTS.md:41 (32-check precedent)",
+    source="Sources: DECISION.md SS3 weeks 5-6 + Condition 1 · tau2-bench/poc/ecommerce4/"
+    "README.md · telecom manager.py:197 pattern",
 )
 trio = [
     (
         "f_init",
-        "compose the initial world: cart, catalog, VAT regime, coupon "
-        "wallet - rule interactions sampled from the momentstudio-derived set",
+        "setup calls that compose one customer's world - orders, invoices, coupon "
+        "wallet, cart, paper receipt; at most one issue per group (14 in 5 groups)",
     ),
     (
         "f_sol",
-        "the reference solution: an executable plan that reaches the "
-        "goal (apply coupon, place-of-supply rules, cross-border thresholds)",
+        "the reference solution: the state-changing calls that resolve each issue, "
+        "split between the agent (11 tools) and the customer (8 tools)",
     ),
     (
         "f_assert",
-        "machine-checkable outcome: expected DB state, "
-        "expected user-side side effects, expected communication",
+        "assertions on the final state of both databases; the reward is DB + "
+        "assertions, never the agent's wording - no room for the F1 artifact",
     ),
 ]
 cx = M
@@ -1358,20 +1387,20 @@ add_text(
     4.15,
     6.5,
     0.3,
-    para("Automatic solvability verification", size=14.5, bold=True, color=PRIMARY),
+    para("Automatic solvability verification - built in", size=14.5, bold=True, color=PRIMARY),
 )
 yy = 4.55
 _b_solvable = (
-    "Every generated task must pass broken-before / fixed-after / no-prefix-fix checks "
-    "(the harness's own pattern at telecom manager.py:197) before it enters the set."
+    "A task is written only after its replay passes five checks: broken before, no "
+    "prefix fix, fixed after (the harness's own), no spare step, every issue present."
 )
 _b_fullcheck = (
-    "Then the full harness validation - the 32-check precedent already proven on the "
-    "inherited custom domain - gates the >= 100-task deliverable."
+    "Pinned harness (v2.0.0 @ cc1df47): 728/728 checks - evaluator 1.0 on each "
+    "reference, 0.0 on the empty run, a full orchestrated replay, a negative control."
 )
 _b_datebug = (
-    "Fixes an authoring bug we inherited: the current-date anchor (RESULTS.md:62) is "
-    "pinned by generated fixtures."
+    "Fixes an authoring bug we inherited: today's date is now a field of the store "
+    "database, so the date anchor (RESULTS.md:62) cannot drift."
 )
 for txt in [
     _b_solvable,
@@ -1392,8 +1421,8 @@ add_text(
     para(
         "grep-verified: the shipped retail policy and tools contain zero matches for "
         "coupon / VAT / tax - the interactions (stacking exclusivity, reverse charge, "
-        "cross-border thresholds) are genuinely uncovered rule space, and composition "
-        "gives difficulty calibration for free (#subtasks).",
+        "cross-border thresholds) are genuinely uncovered rule space. Composition is the "
+        "difficulty knob: 1-5 issues, 674 combinations, 120 committed.",
         size=11.5,
         color=TEXT,
         ls=1.2,
@@ -1403,9 +1432,15 @@ notes(
     s,
     "Sources: DECISION.md SS3 weeks 5-6 and Condition 1 ({f_init, f_sol, f_assert} + "
     "solvability verification + >=100 tasks past full validation), pattern reference "
-    "src/tau2/domains/telecom/tasks/manager.py:197, 32-check precedent at "
-    "tau2-bench/RESULTS.md:41, current-date anchor bug at RESULTS.md:62, coupon/VAT "
-    "grep verification at research-sota.md:172. Presenter: Part 1.",
+    "src/tau2/domains/telecom/tasks/manager.py:197 (verify_task: broken before, no "
+    "prefix fix, fixed after), current-date anchor bug at RESULTS.md:62, coupon/VAT "
+    "grep verification at research-sota.md:172. Version 1 (taskgen/, 2026-12-05): "
+    "tau2-bench/poc/ecommerce4/README.md - 14 issues in 5 groups, 674 combinations, "
+    "120 tasks at seed 20261205 (14/27/27/26/26 over 1-5 issues); receipts 720/720 "
+    "per-task checks (setup, solvability, evaluator 1.0, empty 0.0, engine parity, "
+    "orchestrated run) + 8 set checks = 728/728 on v2.0.0 @ cc1df47, and the repository "
+    "gate at 100% coverage. Written by an AI workflow at the owner's request (AI_USAGE.md "
+    "row 17). Not calibrated: no model has run on it. Presenter: Part 1.",
 )
 
 # ================= SLIDE 11 — cross-examination I: the join (P1) =================
@@ -2024,8 +2059,8 @@ add_text(
 )
 yy = 5.2
 _b_aiusage = (
-    "AI_USAGE.md per the lab standard: full AI-involvement inventory for every asset "
-    "(harness runs, dossiers, this presentation)."
+    "AI_USAGE.md per the lab standard: full AI-involvement inventory for every asset, "
+    "the v1 generator and tools included."
 )
 _b_disclose = (
     "Disclosure: custom e-commerce VAT/coupon rules derive from the team's own "
@@ -2198,8 +2233,8 @@ add_text(
 yy = 2.58
 for txt in [
     "WP1 - pinned harness, same-version rerun, gates",
-    "WP2 - compositional generator, >= 100 validated tasks",
-    "WP3 - dual-control shopper-app domain + demo layers",
+    "WP2 - generator: v1 AI-built, 120 tasks, 728/728 checks",
+    "WP3 - shopper-app tools: v1 AI-built; demo layers next",
     "WP4 - pilot + CIs + power analysis + judge A/B + audit",
     "WP5/WP6 - judge-validity + taxonomy packaging (demotable)",
 ]:
@@ -2246,6 +2281,9 @@ notes(
     s,
     "Sources: DECISION.md SS11.3 (outline), SS10.3 (F1-F8 status table), SS11.2 "
     "(WP1-WP6), SS11.6 (recommendation), SS6 provenance table (upstream errata #635). "
+    "WP2/WP3 status: version 1 written by an AI workflow at the owner's request on "
+    "2026-12-05 (AI_USAGE.md row 17; tau2-bench/poc/ecommerce4/README.md); what remains "
+    "is the team's - checking and extending it, calibration, the pilot and the demo. "
     "Presenters: Part 1 + Part 2 (full team).",
 )
 
