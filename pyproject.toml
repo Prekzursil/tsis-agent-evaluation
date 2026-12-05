@@ -19,6 +19,9 @@ test = ["pytest>=8", "pytest-cov>=5"]
 #   corpus/cross_taxonomy_join.py - the cross-taxonomy statistics engine
 #     (pure statistics + file-driven main(); exercised end-to-end on three
 #     synthetic fixtures: rich, degenerate-both-flagged, degenerate-all-clean)
+#   taskgen/ - the compositional task generator and the whole ecommerce4
+#     domain logic (rules, agent tools, customer tools, solvability check);
+#     harness-free, so every line is reachable from the suite
 # Deliberately NOT in the measured scope (see CONTRIBUTING.md):
 #   corpus/build_corpus.py        - corpus builder over private session trees
 #     (filesystem-walking lane driver; its output manifest is the evidence)
@@ -27,7 +30,7 @@ test = ["pytest>=8", "pytest-cov>=5"]
 #     LLM API lanes; their RESULTS.md tables are the delivered evidence
 [tool.coverage.run]
 branch = true
-source = ["corpus"]
+source = ["corpus", "taskgen"]
 omit = [
   "corpus/build_corpus.py",
   "corpus/_probe.py",
@@ -44,6 +47,9 @@ exclude_also = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# taskgen/ is a top-level package of this multi-top-level tree (see
+# requirements.txt): put the repository root on sys.path however pytest starts
+pythonpath = ["."]
 python_files = ["test_*.py"]
 addopts = "-p no:cacheprovider"
 
@@ -109,6 +115,7 @@ reportMissingImports = "warning"
 # the lean gate's zero-warning bar fails it. Declaring the search path makes
 # the import resolve to the REAL module (fully type-checked) - this adds
 # checking, it does not relax anything.
+# "." does the same for the taskgen package, which sits at the repository root.
 executionEnvironments = [
-  { root = "tests", extraPaths = ["corpus"] },
+  { root = "tests", extraPaths = ["corpus", "."] },
 ]

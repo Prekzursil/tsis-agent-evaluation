@@ -1,0 +1,1193 @@
+{
+ "active_customer": null,
+ "accounts": {
+  "C01": {
+   "cart": {
+    "items": [
+     {
+      "name": "HDMI cable 2m",
+      "quantity": 2,
+      "unit_price": 9.9
+     },
+     {
+      "name": "Thermo flask 1L",
+      "quantity": 1,
+      "unit_price": 21.0
+     },
+     {
+      "name": "Solar lantern",
+      "quantity": 1,
+      "unit_price": 23.4
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 64.2,
+    "discount": 0.0,
+    "total": 64.2
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1011": {
+     "status": "pending",
+     "gross_total": 232.41,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1011_1",
+       "name": "Hiking socks 2-pack",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1011_2",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1012": {
+     "status": "delivered",
+     "gross_total": 103.77,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1012_1",
+       "name": "USB-C charger 65W",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1012_2",
+       "name": "Trail headlamp",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1013": {
+     "status": "delivered",
+     "gross_total": 204.83,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1013_1",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1013_2",
+       "name": "Hiking socks 2-pack",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1013_3",
+       "name": "Thermo flask 1L",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C02": {
+   "cart": {
+    "items": [
+     {
+      "name": "Wireless mouse",
+      "quantity": 2,
+      "unit_price": 18.5
+     },
+     {
+      "name": "Dry bag 20L",
+      "quantity": 1,
+      "unit_price": 15.8
+     },
+     {
+      "name": "HDMI cable 2m",
+      "quantity": 1,
+      "unit_price": 9.9
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 62.7,
+    "discount": 0.0,
+    "total": 62.7
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1021": {
+     "status": "pending",
+     "gross_total": 241.21,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1021_1",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1021_2",
+       "name": "HDMI cable 2m",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1022": {
+     "status": "delivered",
+     "gross_total": 77.71,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1022_1",
+       "name": "Solar lantern",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1022_2",
+       "name": "Wireless mouse",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1023": {
+     "status": "delivered",
+     "gross_total": 176.83,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1023_1",
+       "name": "Dry bag 20L",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1023_2",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1023_3",
+       "name": "HDMI cable 2m",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C03": {
+   "cart": {
+    "items": [
+     {
+      "name": "Action camera mount",
+      "quantity": 1,
+      "unit_price": 14.2
+     },
+     {
+      "name": "Power bank 20000mAh",
+      "quantity": 1,
+      "unit_price": 39.9
+     },
+     {
+      "name": "USB-C charger 65W",
+      "quantity": 1,
+      "unit_price": 24.9
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 79.0,
+    "discount": 0.0,
+    "total": 79.0
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1031": {
+     "status": "pending",
+     "gross_total": 176.04,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1031_1",
+       "name": "Thermo flask 1L",
+       "quantity": 6,
+       "note": ""
+      },
+      {
+       "item_id": "it_1031_2",
+       "name": "Dry bag 20L",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1032": {
+     "status": "delivered",
+     "gross_total": 154.2,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1032_1",
+       "name": "Camping stove",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1032_2",
+       "name": "Sleeping bag liner",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1033": {
+     "status": "delivered",
+     "gross_total": 220.2,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1033_1",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1033_2",
+       "name": "Dry bag 20L",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1033_3",
+       "name": "USB-C charger 65W",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C04": {
+   "cart": {
+    "items": [
+     {
+      "name": "Wireless mouse",
+      "quantity": 1,
+      "unit_price": 18.5
+     },
+     {
+      "name": "Trail headlamp",
+      "quantity": 1,
+      "unit_price": 32.5
+     },
+     {
+      "name": "Action camera mount",
+      "quantity": 1,
+      "unit_price": 14.2
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 65.2,
+    "discount": 0.0,
+    "total": 65.2
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1041": {
+     "status": "pending",
+     "gross_total": 397.08,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1041_1",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1041_2",
+       "name": "Mechanical keyboard",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1042": {
+     "status": "delivered",
+     "gross_total": 254.28,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1042_1",
+       "name": "Mechanical keyboard",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1042_2",
+       "name": "Bluetooth speaker",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1043": {
+     "status": "delivered",
+     "gross_total": 247.76,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1043_1",
+       "name": "Trail headlamp",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1043_2",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1043_3",
+       "name": "Hiking socks 2-pack",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C05": {
+   "cart": {
+    "items": [
+     {
+      "name": "Dry bag 20L",
+      "quantity": 1,
+      "unit_price": 15.8
+     },
+     {
+      "name": "USB-C charger 65W",
+      "quantity": 1,
+      "unit_price": 24.9
+     },
+     {
+      "name": "Wireless mouse",
+      "quantity": 1,
+      "unit_price": 18.5
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 59.2,
+    "discount": 0.0,
+    "total": 59.2
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1051": {
+     "status": "pending",
+     "gross_total": 303.66,
+     "balance_due": 0.0,
+     "vat_rate": 22,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1051_1",
+       "name": "Camping stove",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1051_2",
+       "name": "Mechanical keyboard",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1052": {
+     "status": "delivered",
+     "gross_total": 189.59,
+     "balance_due": 0.0,
+     "vat_rate": 22,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1052_1",
+       "name": "Trail headlamp",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1052_2",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1053": {
+     "status": "delivered",
+     "gross_total": 219.72,
+     "balance_due": 0.0,
+     "vat_rate": 22,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1053_1",
+       "name": "Action camera mount",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1053_2",
+       "name": "Trail headlamp",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1053_3",
+       "name": "Camping stove",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C06": {
+   "cart": {
+    "items": [
+     {
+      "name": "Hiking socks 2-pack",
+      "quantity": 1,
+      "unit_price": 12.4
+     },
+     {
+      "name": "USB-C charger 65W",
+      "quantity": 1,
+      "unit_price": 24.9
+     },
+     {
+      "name": "Sleeping bag liner",
+      "quantity": 1,
+      "unit_price": 27.6
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 64.9,
+    "discount": 0.0,
+    "total": 64.9
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1061": {
+     "status": "pending",
+     "gross_total": 161.17,
+     "balance_due": 0.0,
+     "vat_rate": 21,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1061_1",
+       "name": "HDMI cable 2m",
+       "quantity": 7,
+       "note": ""
+      },
+      {
+       "item_id": "it_1061_2",
+       "name": "Bluetooth speaker",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1062": {
+     "status": "delivered",
+     "gross_total": 251.32,
+     "balance_due": 0.0,
+     "vat_rate": 21,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1062_1",
+       "name": "Hiking socks 2-pack",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1062_2",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1063": {
+     "status": "delivered",
+     "gross_total": 149.07,
+     "balance_due": 0.0,
+     "vat_rate": 21,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1063_1",
+       "name": "Wireless mouse",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1063_2",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1063_3",
+       "name": "Dry bag 20L",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C07": {
+   "cart": {
+    "items": [
+     {
+      "name": "Sleeping bag liner",
+      "quantity": 1,
+      "unit_price": 27.6
+     },
+     {
+      "name": "Solar lantern",
+      "quantity": 1,
+      "unit_price": 23.4
+     },
+     {
+      "name": "USB-C charger 65W",
+      "quantity": 1,
+      "unit_price": 24.9
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 75.9,
+    "discount": 0.0,
+    "total": 75.9
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1071": {
+     "status": "pending",
+     "gross_total": 157.08,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1071_1",
+       "name": "HDMI cable 2m",
+       "quantity": 8,
+       "note": ""
+      },
+      {
+       "item_id": "it_1071_2",
+       "name": "Solar lantern",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1072": {
+     "status": "delivered",
+     "gross_total": 290.28,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1072_1",
+       "name": "Mechanical keyboard",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1072_2",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1073": {
+     "status": "delivered",
+     "gross_total": 271.39,
+     "balance_due": 0.0,
+     "vat_rate": 20,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1073_1",
+       "name": "Wireless mouse",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1073_2",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1073_3",
+       "name": "Dry bag 20L",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C08": {
+   "cart": {
+    "items": [
+     {
+      "name": "Dry bag 20L",
+      "quantity": 1,
+      "unit_price": 15.8
+     },
+     {
+      "name": "Sleeping bag liner",
+      "quantity": 1,
+      "unit_price": 27.6
+     },
+     {
+      "name": "Trail headlamp",
+      "quantity": 1,
+      "unit_price": 32.5
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 75.9,
+    "discount": 0.0,
+    "total": 75.9
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1081": {
+     "status": "pending",
+     "gross_total": 239.07,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1081_1",
+       "name": "Mechanical keyboard",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1081_2",
+       "name": "Camping stove",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1082": {
+     "status": "delivered",
+     "gross_total": 103.77,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1082_1",
+       "name": "USB-C charger 65W",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1082_2",
+       "name": "Trail headlamp",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1083": {
+     "status": "delivered",
+     "gross_total": 417.33,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1083_1",
+       "name": "Mechanical keyboard",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1083_2",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1083_3",
+       "name": "Power bank 20000mAh",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C09": {
+   "cart": {
+    "items": [
+     {
+      "name": "Hiking socks 2-pack",
+      "quantity": 1,
+      "unit_price": 12.4
+     },
+     {
+      "name": "Thermo flask 1L",
+      "quantity": 1,
+      "unit_price": 21.0
+     },
+     {
+      "name": "Power bank 20000mAh",
+      "quantity": 1,
+      "unit_price": 39.9
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 73.3,
+    "discount": 0.0,
+    "total": 73.3
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1091": {
+     "status": "pending",
+     "gross_total": 200.04,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1091_1",
+       "name": "Trekking poles (pair)",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1091_2",
+       "name": "Sleeping bag liner",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1092": {
+     "status": "delivered",
+     "gross_total": 121.5,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1092_1",
+       "name": "Thermo flask 1L",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1092_2",
+       "name": "Sleeping bag liner",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1093": {
+     "status": "delivered",
+     "gross_total": 353.31,
+     "balance_due": 0.0,
+     "vat_rate": 19,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1093_1",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1093_2",
+       "name": "Trail headlamp",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1093_3",
+       "name": "Trekking poles (pair)",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C10": {
+   "cart": {
+    "items": [
+     {
+      "name": "Hiking socks 2-pack",
+      "quantity": 2,
+      "unit_price": 12.4
+     },
+     {
+      "name": "Wireless mouse",
+      "quantity": 1,
+      "unit_price": 18.5
+     },
+     {
+      "name": "Action camera mount",
+      "quantity": 1,
+      "unit_price": 14.2
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 57.5,
+    "discount": 0.0,
+    "total": 57.5
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1101": {
+     "status": "pending",
+     "gross_total": 144.1,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1101_1",
+       "name": "Thermo flask 1L",
+       "quantity": 4,
+       "note": ""
+      },
+      {
+       "item_id": "it_1101_2",
+       "name": "Sleeping bag liner",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1102": {
+     "status": "delivered",
+     "gross_total": 68.8,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1102_1",
+       "name": "Trekking poles (pair)",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1102_2",
+       "name": "HDMI cable 2m",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1103": {
+     "status": "delivered",
+     "gross_total": 93.85,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1103_1",
+       "name": "USB-C charger 65W",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1103_2",
+       "name": "Wireless mouse",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1103_3",
+       "name": "Solar lantern",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C11": {
+   "cart": {
+    "items": [
+     {
+      "name": "HDMI cable 2m",
+      "quantity": 2,
+      "unit_price": 9.9
+     },
+     {
+      "name": "Thermo flask 1L",
+      "quantity": 1,
+      "unit_price": 21.0
+     },
+     {
+      "name": "Solar lantern",
+      "quantity": 1,
+      "unit_price": 23.4
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 64.2,
+    "discount": 0.0,
+    "total": 64.2
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1111": {
+     "status": "pending",
+     "gross_total": 214.5,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1111_1",
+       "name": "Noise-cancelling earbuds",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1111_2",
+       "name": "Dry bag 20L",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1112": {
+     "status": "delivered",
+     "gross_total": 38.9,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1112_1",
+       "name": "HDMI cable 2m",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1112_2",
+       "name": "Action camera mount",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1113": {
+     "status": "delivered",
+     "gross_total": 163.7,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1113_1",
+       "name": "Bluetooth speaker",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1113_2",
+       "name": "HDMI cable 2m",
+       "quantity": 2,
+       "note": ""
+      },
+      {
+       "item_id": "it_1113_3",
+       "name": "Thermo flask 1L",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    }
+   }
+  },
+  "C12": {
+   "cart": {
+    "items": [
+     {
+      "name": "HDMI cable 2m",
+      "quantity": 2,
+      "unit_price": 9.9
+     },
+     {
+      "name": "Wireless mouse",
+      "quantity": 1,
+      "unit_price": 18.5
+     },
+     {
+      "name": "Thermo flask 1L",
+      "quantity": 1,
+      "unit_price": 21.0
+     }
+    ],
+    "coupon_codes": [],
+    "subtotal": 59.3,
+    "discount": 0.0,
+    "total": 59.3
+   },
+   "receipt_at_hand": null,
+   "scanned_receipts": [],
+   "wallet": [],
+   "orders": {
+    "#ORD-1121": {
+     "status": "pending",
+     "gross_total": 137.5,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1121_1",
+       "name": "Hiking socks 2-pack",
+       "quantity": 9,
+       "note": ""
+      },
+      {
+       "item_id": "it_1121_2",
+       "name": "Thermo flask 1L",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1122": {
+     "status": "delivered",
+     "gross_total": 51.6,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1122_1",
+       "name": "Action camera mount",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1122_2",
+       "name": "Trail headlamp",
+       "quantity": 1,
+       "note": ""
+      }
+     ]
+    },
+    "#ORD-1123": {
+     "status": "delivered",
+     "gross_total": 77.2,
+     "balance_due": 0.0,
+     "vat_rate": 0,
+     "return_status": "none",
+     "items": [
+      {
+       "item_id": "it_1123_1",
+       "name": "Sleeping bag liner",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1123_2",
+       "name": "USB-C charger 65W",
+       "quantity": 1,
+       "note": ""
+      },
+      {
+       "item_id": "it_1123_3",
+       "name": "Hiking socks 2-pack",
+       "quantity": 2,
+       "note": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}
