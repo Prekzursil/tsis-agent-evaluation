@@ -385,12 +385,16 @@ def set_cell(
     tf.word_wrap = True
     p = tf.paragraphs[0]
     p.alignment = align
-    r = p.add_run()
-    r.text = typo(text)
-    r.font.size = Pt(size)
-    r.font.bold = bold
-    r.font.name = font
-    r.font.color.rgb = color
+    # a newline is a manual line break inside the cell, as in _fill_frame
+    for k, piece in enumerate(typo(text).split("\n")):
+        if k:
+            p.add_line_break()
+        r = p.add_run()
+        r.text = piece
+        r.font.size = Pt(size)
+        r.font.bold = bold
+        r.font.name = font
+        r.font.color.rgb = color
 
 
 def stat_card(
@@ -937,8 +941,8 @@ kv_rows(
         ),
         (
             "Single-annotator labels are evidence, not truth",
-            "Same-task location accuracy differs 2.1x between frontier annotators, and "
-            "several cross-model kappa values are negative - which is why our semester "
+            "Same-task location accuracy differs 2.1x between frontier annotators,\nand "
+            "several cross-model kappa values are negative -\nwhich is why our semester "
             "plan adds a 2-annotator human audit (Condition 5).",
         ),
         (
@@ -1874,9 +1878,9 @@ add_text(
         "Any new wave of per-domain significance tests states a correction - the "
         "cross-taxonomy engine already applies Benjamini-Hochberg FDR in CI (29-test "
         "suite). Per-domain pass^k comparisons without correction stay descriptive.",
-        size=12,
+        size=14,
         color=TEXT,
-        ls=1.2,
+        ls=1.3,
     ),
 )
 notes(
@@ -1949,8 +1953,8 @@ add_text(
 layers = [
     (
         "L1",
-        "offline gold-replay - reference trajectories replayed through the harness's own "
-        "evaluator, 10/10 checks PASS, exit 0, zero keys",
+        "offline gold-replay - reference trajectories replayed\nthrough the harness's own "
+        "evaluator,\n10/10 checks PASS, exit 0, zero keys",
     ),
     ("L2", "recorded fallback - full demo video + terminal transcript, inventoried in the repo"),
     ("L3", "static artifacts - printed RESULTS tables, VERIFY OK gate receipts, pass^k slides"),
@@ -2087,12 +2091,12 @@ _b_aiusage = (
 )
 _b_disclose = (
     "Disclosure: custom e-commerce VAT/coupon rules derive from the team's own "
-    "momentstudio codebase - inherited estate, scoped TEAM-new vs inherited for the "
+    "momentstudio codebase - inherited estate,\nscoped TEAM-new vs inherited for the "
     "professor (Condition 7)."
 )
 _b_scrub = (
     "Hygiene: the 35 lane files embedding the OS username are scrubbed before any repo "
-    "sharing, and the verify gate re-runs GREEN at submission - no stale artifacts "
+    "sharing,\nand the verify gate re-runs GREEN at submission - no stale artifacts "
     "(Condition 9)."
 )
 for txt in [
@@ -2132,7 +2136,7 @@ rows = [
         "Misquoting the judge result",
         "high",
         "Condition 11: same-model control adjacent on "
-        "the slide itself (slide 6 shows all three rows)",
+        "the slide itself\n(slide 6 shows all three rows)",
     ),
     (
         "Private-content spill via taxonomy slides",
@@ -2152,7 +2156,7 @@ rows = [
     (
         "Schedule: ~55.0 pw of 56 nominal (4 students)",
         "medium",
-        "Demote WP5/WP6 to appendix first (-4.5 pw); then §7 descope candidates with sign-off",
+        "Demote WP5/WP6 to appendix first (-4.5 pw);\nthen §7 descope candidates with sign-off",
     ),
     (
         "Demo key / provider failure",
@@ -2163,7 +2167,9 @@ rows = [
 gt = s.shapes.add_table(8, 3, Inches(M), Inches(1.85), Inches(CW), Inches(4.6)).table
 gt.first_row = True
 gt.horz_banding = False
-for i, wd in enumerate([4.63, 1.53, 6.07]):
+# the mitigation column carries the longest text: at 6.27in every mitigation fits one line
+# except rows 2 and 6, which break at the phrase; the longest risk (row 1) still fits 4.43in
+for i, wd in enumerate([4.43, 1.53, 6.27]):
     gt.columns[i].width = Inches(wd)
 for ri, row in enumerate(rows):
     gt.rows[ri].height = Inches(0.56)
