@@ -86,6 +86,8 @@ _audit/**/__pycache__/
 !.gitleaks.toml
 !tests/
 !tests/**
+# … but never bytecode caches
+tests/**/__pycache__/
 !AGENTS.md
 !CODE_OF_CONDUCT.md
 !/scripts/
