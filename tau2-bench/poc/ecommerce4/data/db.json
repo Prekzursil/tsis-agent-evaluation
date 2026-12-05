@@ -1,0 +1,2354 @@
+{
+ "today": "2026-11-16",
+ "vat": {
+  "seller_country": "DE",
+  "rates": {
+   "DE": 19,
+   "FR": 20,
+   "IT": 22,
+   "NL": 21,
+   "AT": 20
+  },
+  "distance_selling_threshold": 10000.0,
+  "cross_border_sales_ytd": 14250.0,
+  "destination_vat_since": "2026-09-01"
+ },
+ "customers": {
+  "C01": {
+   "customer_id": "C01",
+   "name": "Anna Meier",
+   "email": "anna.meier@example.com",
+   "country": "DE",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C02": {
+   "customer_id": "C02",
+   "name": "Jonas Weber",
+   "email": "jonas.weber@example.com",
+   "country": "DE",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C03": {
+   "customer_id": "C03",
+   "name": "Claire Dubois",
+   "email": "claire.dubois@example.com",
+   "country": "FR",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C04": {
+   "customer_id": "C04",
+   "name": "Luc Moreau",
+   "email": "luc.moreau@example.com",
+   "country": "FR",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C05": {
+   "customer_id": "C05",
+   "name": "Giulia Romano",
+   "email": "giulia.romano@example.com",
+   "country": "IT",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C06": {
+   "customer_id": "C06",
+   "name": "Sanne de Vries",
+   "email": "sanne.devries@example.com",
+   "country": "NL",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C07": {
+   "customer_id": "C07",
+   "name": "Lukas Gruber",
+   "email": "lukas.gruber@example.com",
+   "country": "AT",
+   "vat_id": null,
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C08": {
+   "customer_id": "C08",
+   "name": "Petra Brandt (Brandt Elektro GmbH)",
+   "email": "einkauf@brandt-elektro.example",
+   "country": "DE",
+   "vat_id": "DE123456789",
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C09": {
+   "customer_id": "C09",
+   "name": "Felix Hartmann (Nordlicht Outdoor GmbH)",
+   "email": "buchhaltung@nordlicht-outdoor.example",
+   "country": "DE",
+   "vat_id": "DE987654321",
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C10": {
+   "customer_id": "C10",
+   "name": "Camille Laurent (Atelier Lumiere SARL)",
+   "email": "compta@atelier-lumiere.example",
+   "country": "FR",
+   "vat_id": "FR12345678901",
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C11": {
+   "customer_id": "C11",
+   "name": "Marco Rossi (Officina Rossi SRL)",
+   "email": "amministrazione@officina-rossi.example",
+   "country": "IT",
+   "vat_id": "IT12345678901",
+   "coupons": [],
+   "promised_coupons": []
+  },
+  "C12": {
+   "customer_id": "C12",
+   "name": "Eva van Dijk (Van Dijk Techniek BV)",
+   "email": "inkoop@vandijk-techniek.example",
+   "country": "NL",
+   "vat_id": "NL123456789B01",
+   "coupons": [],
+   "promised_coupons": []
+  }
+ },
+ "coupons": {
+  "WELCOME10": {
+   "code": "WELCOME10",
+   "kind": "percent",
+   "value": 10.0,
+   "min_order_value": 50.0,
+   "expires_on": "2027-12-31",
+   "stackable": false
+  },
+  "SPRING5": {
+   "code": "SPRING5",
+   "kind": "fixed",
+   "value": 5.0,
+   "min_order_value": 20.0,
+   "expires_on": "2027-06-30",
+   "stackable": true
+  },
+  "LOYAL3": {
+   "code": "LOYAL3",
+   "kind": "percent",
+   "value": 3.0,
+   "min_order_value": 0.0,
+   "expires_on": "2027-12-31",
+   "stackable": true
+  },
+  "SORRY8": {
+   "code": "SORRY8",
+   "kind": "fixed",
+   "value": 8.0,
+   "min_order_value": 30.0,
+   "expires_on": "2027-03-31",
+   "stackable": true
+  },
+  "SAVE20": {
+   "code": "SAVE20",
+   "kind": "percent",
+   "value": 20.0,
+   "min_order_value": 40.0,
+   "expires_on": "2026-09-30",
+   "stackable": false
+  },
+  "BULK12": {
+   "code": "BULK12",
+   "kind": "percent",
+   "value": 12.0,
+   "min_order_value": 120.0,
+   "expires_on": "2027-12-31",
+   "stackable": false
+  }
+ },
+ "orders": {
+  "#ORD-1011": {
+   "order_id": "#ORD-1011",
+   "customer_id": "C01",
+   "status": "pending",
+   "placed_on": "2026-11-12",
+   "delivered_on": null,
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1011_1",
+     "name": "Hiking socks 2-pack",
+     "quantity": 1,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1011_2",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1011",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 232.41,
+   "subtotal": 190.4,
+   "discount": 0.0,
+   "net_total": 195.3,
+   "vat_amount": 37.11,
+   "gross_total": 232.41,
+   "balance_due": 0.0
+  },
+  "#ORD-1012": {
+   "order_id": "#ORD-1012",
+   "customer_id": "C01",
+   "status": "delivered",
+   "placed_on": "2026-10-16",
+   "delivered_on": "2026-10-20",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1012_1",
+     "name": "USB-C charger 65W",
+     "quantity": 2,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1012_2",
+     "name": "Trail headlamp",
+     "quantity": 1,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1012",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 103.77,
+   "subtotal": 82.3,
+   "discount": 0.0,
+   "net_total": 87.2,
+   "vat_amount": 16.57,
+   "gross_total": 103.77,
+   "balance_due": 0.0
+  },
+  "#ORD-1013": {
+   "order_id": "#ORD-1013",
+   "customer_id": "C01",
+   "status": "delivered",
+   "placed_on": "2026-10-23",
+   "delivered_on": "2026-10-28",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1013_1",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1013_2",
+     "name": "Hiking socks 2-pack",
+     "quantity": 1,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1013_3",
+     "name": "Thermo flask 1L",
+     "quantity": 2,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "LOYAL3"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1013",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 204.83,
+   "subtotal": 172.4,
+   "discount": 5.17,
+   "net_total": 172.13,
+   "vat_amount": 32.7,
+   "gross_total": 204.83,
+   "balance_due": 0.0
+  },
+  "#ORD-1014": {
+   "order_id": "#ORD-1014",
+   "customer_id": "C01",
+   "status": "delivered",
+   "placed_on": "2026-10-31",
+   "delivered_on": "2026-11-03",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1014_1",
+     "name": "Hiking socks 2-pack",
+     "quantity": 2,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1014_2",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1014",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 247.16,
+   "subtotal": 202.8,
+   "discount": 0.0,
+   "net_total": 207.7,
+   "vat_amount": 39.46,
+   "gross_total": 247.16,
+   "balance_due": 0.0
+  },
+  "#ORD-1021": {
+   "order_id": "#ORD-1021",
+   "customer_id": "C02",
+   "status": "pending",
+   "placed_on": "2026-11-12",
+   "delivered_on": null,
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1021_1",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1021_2",
+     "name": "HDMI cable 2m",
+     "quantity": 2,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1021",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 241.21,
+   "subtotal": 197.8,
+   "discount": 0.0,
+   "net_total": 202.7,
+   "vat_amount": 38.51,
+   "gross_total": 241.21,
+   "balance_due": 0.0
+  },
+  "#ORD-1022": {
+   "order_id": "#ORD-1022",
+   "customer_id": "C02",
+   "status": "delivered",
+   "placed_on": "2026-10-11",
+   "delivered_on": "2026-10-15",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1022_1",
+     "name": "Solar lantern",
+     "quantity": 1,
+     "unit_price": 23.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1022_2",
+     "name": "Wireless mouse",
+     "quantity": 2,
+     "unit_price": 18.5,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1022",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 77.71,
+   "subtotal": 60.4,
+   "discount": 0.0,
+   "net_total": 65.3,
+   "vat_amount": 12.41,
+   "gross_total": 77.71,
+   "balance_due": 0.0
+  },
+  "#ORD-1023": {
+   "order_id": "#ORD-1023",
+   "customer_id": "C02",
+   "status": "delivered",
+   "placed_on": "2026-11-02",
+   "delivered_on": "2026-11-07",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1023_1",
+     "name": "Dry bag 20L",
+     "quantity": 1,
+     "unit_price": 15.8,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1023_2",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1023_3",
+     "name": "HDMI cable 2m",
+     "quantity": 1,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1023",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 176.83,
+   "subtotal": 143.7,
+   "discount": 0.0,
+   "net_total": 148.6,
+   "vat_amount": 28.23,
+   "gross_total": 176.83,
+   "balance_due": 0.0
+  },
+  "#ORD-1024": {
+   "order_id": "#ORD-1024",
+   "customer_id": "C02",
+   "status": "delivered",
+   "placed_on": "2026-11-05",
+   "delivered_on": "2026-11-08",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1024_1",
+     "name": "Solar lantern",
+     "quantity": 2,
+     "unit_price": 23.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1024_2",
+     "name": "Hiking socks 2-pack",
+     "quantity": 2,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1024",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 91.04,
+   "subtotal": 71.6,
+   "discount": 0.0,
+   "net_total": 76.5,
+   "vat_amount": 14.54,
+   "gross_total": 91.04,
+   "balance_due": 0.0
+  },
+  "#ORD-1031": {
+   "order_id": "#ORD-1031",
+   "customer_id": "C03",
+   "status": "pending",
+   "placed_on": "2026-11-12",
+   "delivered_on": null,
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1031_1",
+     "name": "Thermo flask 1L",
+     "quantity": 6,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1031_2",
+     "name": "Dry bag 20L",
+     "quantity": 1,
+     "unit_price": 15.8,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1031",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 176.04,
+   "subtotal": 141.8,
+   "discount": 0.0,
+   "net_total": 146.7,
+   "vat_amount": 29.34,
+   "gross_total": 176.04,
+   "balance_due": 0.0
+  },
+  "#ORD-1032": {
+   "order_id": "#ORD-1032",
+   "customer_id": "C03",
+   "status": "delivered",
+   "placed_on": "2026-10-12",
+   "delivered_on": "2026-10-16",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1032_1",
+     "name": "Camping stove",
+     "quantity": 2,
+     "unit_price": 48.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1032_2",
+     "name": "Sleeping bag liner",
+     "quantity": 1,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1032",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 154.2,
+   "subtotal": 123.6,
+   "discount": 0.0,
+   "net_total": 128.5,
+   "vat_amount": 25.7,
+   "gross_total": 154.2,
+   "balance_due": 0.0
+  },
+  "#ORD-1033": {
+   "order_id": "#ORD-1033",
+   "customer_id": "C03",
+   "status": "delivered",
+   "placed_on": "2026-10-30",
+   "delivered_on": "2026-11-04",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1033_1",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1033_2",
+     "name": "Dry bag 20L",
+     "quantity": 1,
+     "unit_price": 15.8,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1033_3",
+     "name": "USB-C charger 65W",
+     "quantity": 2,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "SPRING5"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1033",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 220.2,
+   "subtotal": 183.6,
+   "discount": 5.0,
+   "net_total": 183.5,
+   "vat_amount": 36.7,
+   "gross_total": 220.2,
+   "balance_due": 0.0
+  },
+  "#ORD-1034": {
+   "order_id": "#ORD-1034",
+   "customer_id": "C03",
+   "status": "delivered",
+   "placed_on": "2026-10-29",
+   "delivered_on": "2026-11-01",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1034_1",
+     "name": "Mechanical keyboard",
+     "quantity": 1,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1034_2",
+     "name": "Thermo flask 1L",
+     "quantity": 1,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1034",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 119.88,
+   "subtotal": 95.0,
+   "discount": 0.0,
+   "net_total": 99.9,
+   "vat_amount": 19.98,
+   "gross_total": 119.88,
+   "balance_due": 0.0
+  },
+  "#ORD-1041": {
+   "order_id": "#ORD-1041",
+   "customer_id": "C04",
+   "status": "pending",
+   "placed_on": "2026-11-12",
+   "delivered_on": null,
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1041_1",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1041_2",
+     "name": "Mechanical keyboard",
+     "quantity": 2,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1041",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 397.08,
+   "subtotal": 326.0,
+   "discount": 0.0,
+   "net_total": 330.9,
+   "vat_amount": 66.18,
+   "gross_total": 397.08,
+   "balance_due": 0.0
+  },
+  "#ORD-1042": {
+   "order_id": "#ORD-1042",
+   "customer_id": "C04",
+   "status": "delivered",
+   "placed_on": "2026-10-06",
+   "delivered_on": "2026-10-10",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1042_1",
+     "name": "Mechanical keyboard",
+     "quantity": 2,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1042_2",
+     "name": "Bluetooth speaker",
+     "quantity": 1,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1042",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 254.28,
+   "subtotal": 207.0,
+   "discount": 0.0,
+   "net_total": 211.9,
+   "vat_amount": 42.38,
+   "gross_total": 254.28,
+   "balance_due": 0.0
+  },
+  "#ORD-1043": {
+   "order_id": "#ORD-1043",
+   "customer_id": "C04",
+   "status": "delivered",
+   "placed_on": "2026-10-23",
+   "delivered_on": "2026-10-28",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1043_1",
+     "name": "Trail headlamp",
+     "quantity": 2,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1043_2",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1043_3",
+     "name": "Hiking socks 2-pack",
+     "quantity": 2,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "LOYAL3"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1043",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 247.76,
+   "subtotal": 207.8,
+   "discount": 6.23,
+   "net_total": 206.47,
+   "vat_amount": 41.29,
+   "gross_total": 247.76,
+   "balance_due": 0.0
+  },
+  "#ORD-1044": {
+   "order_id": "#ORD-1044",
+   "customer_id": "C04",
+   "status": "delivered",
+   "placed_on": "2026-10-29",
+   "delivered_on": "2026-11-01",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1044_1",
+     "name": "Power bank 20000mAh",
+     "quantity": 2,
+     "unit_price": 39.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1044_2",
+     "name": "Trekking poles (pair)",
+     "quantity": 2,
+     "unit_price": 54.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1044",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 231.24,
+   "subtotal": 187.8,
+   "discount": 0.0,
+   "net_total": 192.7,
+   "vat_amount": 38.54,
+   "gross_total": 231.24,
+   "balance_due": 0.0
+  },
+  "#ORD-1051": {
+   "order_id": "#ORD-1051",
+   "customer_id": "C05",
+   "status": "pending",
+   "placed_on": "2026-11-13",
+   "delivered_on": null,
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1051_1",
+     "name": "Camping stove",
+     "quantity": 2,
+     "unit_price": 48.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1051_2",
+     "name": "Mechanical keyboard",
+     "quantity": 2,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1051",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 22,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 303.66,
+   "subtotal": 244.0,
+   "discount": 0.0,
+   "net_total": 248.9,
+   "vat_amount": 54.76,
+   "gross_total": 303.66,
+   "balance_due": 0.0
+  },
+  "#ORD-1052": {
+   "order_id": "#ORD-1052",
+   "customer_id": "C05",
+   "status": "delivered",
+   "placed_on": "2026-10-17",
+   "delivered_on": "2026-10-21",
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1052_1",
+     "name": "Trail headlamp",
+     "quantity": 1,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1052_2",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1052",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 22,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 189.59,
+   "subtotal": 150.5,
+   "discount": 0.0,
+   "net_total": 155.4,
+   "vat_amount": 34.19,
+   "gross_total": 189.59,
+   "balance_due": 0.0
+  },
+  "#ORD-1053": {
+   "order_id": "#ORD-1053",
+   "customer_id": "C05",
+   "status": "delivered",
+   "placed_on": "2026-10-27",
+   "delivered_on": "2026-11-01",
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1053_1",
+     "name": "Action camera mount",
+     "quantity": 1,
+     "unit_price": 14.2,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1053_2",
+     "name": "Trail headlamp",
+     "quantity": 2,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1053_3",
+     "name": "Camping stove",
+     "quantity": 2,
+     "unit_price": 48.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1053",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 22,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 219.72,
+   "subtotal": 175.2,
+   "discount": 0.0,
+   "net_total": 180.1,
+   "vat_amount": 39.62,
+   "gross_total": 219.72,
+   "balance_due": 0.0
+  },
+  "#ORD-1054": {
+   "order_id": "#ORD-1054",
+   "customer_id": "C05",
+   "status": "delivered",
+   "placed_on": "2026-11-08",
+   "delivered_on": "2026-11-11",
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1054_1",
+     "name": "Trail headlamp",
+     "quantity": 2,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1054_2",
+     "name": "Thermo flask 1L",
+     "quantity": 1,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1054",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 22,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 110.9,
+   "subtotal": 86.0,
+   "discount": 0.0,
+   "net_total": 90.9,
+   "vat_amount": 20.0,
+   "gross_total": 110.9,
+   "balance_due": 0.0
+  },
+  "#ORD-1061": {
+   "order_id": "#ORD-1061",
+   "customer_id": "C06",
+   "status": "pending",
+   "placed_on": "2026-11-14",
+   "delivered_on": null,
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1061_1",
+     "name": "HDMI cable 2m",
+     "quantity": 7,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1061_2",
+     "name": "Bluetooth speaker",
+     "quantity": 1,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1061",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 21,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 161.17,
+   "subtotal": 128.3,
+   "discount": 0.0,
+   "net_total": 133.2,
+   "vat_amount": 27.97,
+   "gross_total": 161.17,
+   "balance_due": 0.0
+  },
+  "#ORD-1062": {
+   "order_id": "#ORD-1062",
+   "customer_id": "C06",
+   "status": "delivered",
+   "placed_on": "2026-10-08",
+   "delivered_on": "2026-10-12",
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1062_1",
+     "name": "Hiking socks 2-pack",
+     "quantity": 2,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1062_2",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1062",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 21,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 251.32,
+   "subtotal": 202.8,
+   "discount": 0.0,
+   "net_total": 207.7,
+   "vat_amount": 43.62,
+   "gross_total": 251.32,
+   "balance_due": 0.0
+  },
+  "#ORD-1063": {
+   "order_id": "#ORD-1063",
+   "customer_id": "C06",
+   "status": "delivered",
+   "placed_on": "2026-11-02",
+   "delivered_on": "2026-11-07",
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1063_1",
+     "name": "Wireless mouse",
+     "quantity": 1,
+     "unit_price": 18.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1063_2",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 1,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1063_3",
+     "name": "Dry bag 20L",
+     "quantity": 1,
+     "unit_price": 15.8,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "SPRING5"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1063",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 21,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 149.07,
+   "subtotal": 123.3,
+   "discount": 5.0,
+   "net_total": 123.2,
+   "vat_amount": 25.87,
+   "gross_total": 149.07,
+   "balance_due": 0.0
+  },
+  "#ORD-1064": {
+   "order_id": "#ORD-1064",
+   "customer_id": "C06",
+   "status": "delivered",
+   "placed_on": "2026-10-30",
+   "delivered_on": "2026-11-02",
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1064_1",
+     "name": "Sleeping bag liner",
+     "quantity": 2,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1064_2",
+     "name": "USB-C charger 65W",
+     "quantity": 1,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1064",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 21,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 102.85,
+   "subtotal": 80.1,
+   "discount": 0.0,
+   "net_total": 85.0,
+   "vat_amount": 17.85,
+   "gross_total": 102.85,
+   "balance_due": 0.0
+  },
+  "#ORD-1071": {
+   "order_id": "#ORD-1071",
+   "customer_id": "C07",
+   "status": "pending",
+   "placed_on": "2026-11-15",
+   "delivered_on": null,
+   "ship_to_country": "AT",
+   "items": [
+    {
+     "item_id": "it_1071_1",
+     "name": "HDMI cable 2m",
+     "quantity": 8,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1071_2",
+     "name": "Solar lantern",
+     "quantity": 2,
+     "unit_price": 23.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1071",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 157.08,
+   "subtotal": 126.0,
+   "discount": 0.0,
+   "net_total": 130.9,
+   "vat_amount": 26.18,
+   "gross_total": 157.08,
+   "balance_due": 0.0
+  },
+  "#ORD-1072": {
+   "order_id": "#ORD-1072",
+   "customer_id": "C07",
+   "status": "delivered",
+   "placed_on": "2026-10-07",
+   "delivered_on": "2026-10-11",
+   "ship_to_country": "AT",
+   "items": [
+    {
+     "item_id": "it_1072_1",
+     "name": "Mechanical keyboard",
+     "quantity": 2,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1072_2",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 1,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1072",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 290.28,
+   "subtotal": 237.0,
+   "discount": 0.0,
+   "net_total": 241.9,
+   "vat_amount": 48.38,
+   "gross_total": 290.28,
+   "balance_due": 0.0
+  },
+  "#ORD-1073": {
+   "order_id": "#ORD-1073",
+   "customer_id": "C07",
+   "status": "delivered",
+   "placed_on": "2026-10-20",
+   "delivered_on": "2026-10-25",
+   "ship_to_country": "AT",
+   "items": [
+    {
+     "item_id": "it_1073_1",
+     "name": "Wireless mouse",
+     "quantity": 1,
+     "unit_price": 18.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1073_2",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1073_3",
+     "name": "Dry bag 20L",
+     "quantity": 2,
+     "unit_price": 15.8,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "LOYAL3"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1073",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 271.39,
+   "subtotal": 228.1,
+   "discount": 6.84,
+   "net_total": 226.16,
+   "vat_amount": 45.23,
+   "gross_total": 271.39,
+   "balance_due": 0.0
+  },
+  "#ORD-1074": {
+   "order_id": "#ORD-1074",
+   "customer_id": "C07",
+   "status": "delivered",
+   "placed_on": "2026-11-05",
+   "delivered_on": "2026-11-08",
+   "ship_to_country": "AT",
+   "items": [
+    {
+     "item_id": "it_1074_1",
+     "name": "Sleeping bag liner",
+     "quantity": 2,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1074_2",
+     "name": "Thermo flask 1L",
+     "quantity": 1,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1074",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 20,
+    "vat_id": null,
+    "reverse_charge": false
+   },
+   "net_paid": 97.32,
+   "subtotal": 76.2,
+   "discount": 0.0,
+   "net_total": 81.1,
+   "vat_amount": 16.22,
+   "gross_total": 97.32,
+   "balance_due": 0.0
+  },
+  "#ORD-1081": {
+   "order_id": "#ORD-1081",
+   "customer_id": "C08",
+   "status": "pending",
+   "placed_on": "2026-11-15",
+   "delivered_on": null,
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1081_1",
+     "name": "Mechanical keyboard",
+     "quantity": 2,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1081_2",
+     "name": "Camping stove",
+     "quantity": 1,
+     "unit_price": 48.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1081",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE123456789",
+    "reverse_charge": false
+   },
+   "net_paid": 239.07,
+   "subtotal": 196.0,
+   "discount": 0.0,
+   "net_total": 200.9,
+   "vat_amount": 38.17,
+   "gross_total": 239.07,
+   "balance_due": 0.0
+  },
+  "#ORD-1082": {
+   "order_id": "#ORD-1082",
+   "customer_id": "C08",
+   "status": "delivered",
+   "placed_on": "2026-10-15",
+   "delivered_on": "2026-10-19",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1082_1",
+     "name": "USB-C charger 65W",
+     "quantity": 2,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1082_2",
+     "name": "Trail headlamp",
+     "quantity": 1,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1082",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE123456789",
+    "reverse_charge": false
+   },
+   "net_paid": 103.77,
+   "subtotal": 82.3,
+   "discount": 0.0,
+   "net_total": 87.2,
+   "vat_amount": 16.57,
+   "gross_total": 103.77,
+   "balance_due": 0.0
+  },
+  "#ORD-1083": {
+   "order_id": "#ORD-1083",
+   "customer_id": "C08",
+   "status": "delivered",
+   "placed_on": "2026-10-26",
+   "delivered_on": "2026-10-31",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1083_1",
+     "name": "Mechanical keyboard",
+     "quantity": 2,
+     "unit_price": 74.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1083_2",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1083_3",
+     "name": "Power bank 20000mAh",
+     "quantity": 2,
+     "unit_price": 39.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1083",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE123456789",
+    "reverse_charge": false
+   },
+   "net_paid": 417.33,
+   "subtotal": 345.8,
+   "discount": 0.0,
+   "net_total": 350.7,
+   "vat_amount": 66.63,
+   "gross_total": 417.33,
+   "balance_due": 0.0
+  },
+  "#ORD-1084": {
+   "order_id": "#ORD-1084",
+   "customer_id": "C08",
+   "status": "delivered",
+   "placed_on": "2026-10-29",
+   "delivered_on": "2026-11-01",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1084_1",
+     "name": "HDMI cable 2m",
+     "quantity": 2,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1084_2",
+     "name": "Action camera mount",
+     "quantity": 1,
+     "unit_price": 14.2,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1084",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE123456789",
+    "reverse_charge": false
+   },
+   "net_paid": 46.29,
+   "subtotal": 34.0,
+   "discount": 0.0,
+   "net_total": 38.9,
+   "vat_amount": 7.39,
+   "gross_total": 46.29,
+   "balance_due": 0.0
+  },
+  "#ORD-1091": {
+   "order_id": "#ORD-1091",
+   "customer_id": "C09",
+   "status": "pending",
+   "placed_on": "2026-11-15",
+   "delivered_on": null,
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1091_1",
+     "name": "Trekking poles (pair)",
+     "quantity": 2,
+     "unit_price": 54.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1091_2",
+     "name": "Sleeping bag liner",
+     "quantity": 2,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1091",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE987654321",
+    "reverse_charge": false
+   },
+   "net_paid": 200.04,
+   "subtotal": 163.2,
+   "discount": 0.0,
+   "net_total": 168.1,
+   "vat_amount": 31.94,
+   "gross_total": 200.04,
+   "balance_due": 0.0
+  },
+  "#ORD-1092": {
+   "order_id": "#ORD-1092",
+   "customer_id": "C09",
+   "status": "delivered",
+   "placed_on": "2026-10-06",
+   "delivered_on": "2026-10-10",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1092_1",
+     "name": "Thermo flask 1L",
+     "quantity": 2,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1092_2",
+     "name": "Sleeping bag liner",
+     "quantity": 2,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1092",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE987654321",
+    "reverse_charge": false
+   },
+   "net_paid": 121.5,
+   "subtotal": 97.2,
+   "discount": 0.0,
+   "net_total": 102.1,
+   "vat_amount": 19.4,
+   "gross_total": 121.5,
+   "balance_due": 0.0
+  },
+  "#ORD-1093": {
+   "order_id": "#ORD-1093",
+   "customer_id": "C09",
+   "status": "delivered",
+   "placed_on": "2026-10-22",
+   "delivered_on": "2026-10-27",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1093_1",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1093_2",
+     "name": "Trail headlamp",
+     "quantity": 2,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1093_3",
+     "name": "Trekking poles (pair)",
+     "quantity": 1,
+     "unit_price": 54.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "SPRING5"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1093",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE987654321",
+    "reverse_charge": false
+   },
+   "net_paid": 353.31,
+   "subtotal": 297.0,
+   "discount": 5.0,
+   "net_total": 296.9,
+   "vat_amount": 56.41,
+   "gross_total": 353.31,
+   "balance_due": 0.0
+  },
+  "#ORD-1094": {
+   "order_id": "#ORD-1094",
+   "customer_id": "C09",
+   "status": "delivered",
+   "placed_on": "2026-10-27",
+   "delivered_on": "2026-10-30",
+   "ship_to_country": "DE",
+   "items": [
+    {
+     "item_id": "it_1094_1",
+     "name": "Wireless mouse",
+     "quantity": 1,
+     "unit_price": 18.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1094_2",
+     "name": "Solar lantern",
+     "quantity": 2,
+     "unit_price": 23.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1094",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 19,
+    "vat_id": "DE987654321",
+    "reverse_charge": false
+   },
+   "net_paid": 83.54,
+   "subtotal": 65.3,
+   "discount": 0.0,
+   "net_total": 70.2,
+   "vat_amount": 13.34,
+   "gross_total": 83.54,
+   "balance_due": 0.0
+  },
+  "#ORD-1101": {
+   "order_id": "#ORD-1101",
+   "customer_id": "C10",
+   "status": "pending",
+   "placed_on": "2026-11-12",
+   "delivered_on": null,
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1101_1",
+     "name": "Thermo flask 1L",
+     "quantity": 4,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1101_2",
+     "name": "Sleeping bag liner",
+     "quantity": 2,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1101",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "FR12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 144.1,
+   "subtotal": 139.2,
+   "discount": 0.0,
+   "net_total": 144.1,
+   "vat_amount": 0.0,
+   "gross_total": 144.1,
+   "balance_due": 0.0
+  },
+  "#ORD-1102": {
+   "order_id": "#ORD-1102",
+   "customer_id": "C10",
+   "status": "delivered",
+   "placed_on": "2026-10-15",
+   "delivered_on": "2026-10-19",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1102_1",
+     "name": "Trekking poles (pair)",
+     "quantity": 1,
+     "unit_price": 54.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1102_2",
+     "name": "HDMI cable 2m",
+     "quantity": 1,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1102",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "FR12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 68.8,
+   "subtotal": 63.9,
+   "discount": 0.0,
+   "net_total": 68.8,
+   "vat_amount": 0.0,
+   "gross_total": 68.8,
+   "balance_due": 0.0
+  },
+  "#ORD-1103": {
+   "order_id": "#ORD-1103",
+   "customer_id": "C10",
+   "status": "delivered",
+   "placed_on": "2026-10-21",
+   "delivered_on": "2026-10-26",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1103_1",
+     "name": "USB-C charger 65W",
+     "quantity": 2,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1103_2",
+     "name": "Wireless mouse",
+     "quantity": 1,
+     "unit_price": 18.5,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1103_3",
+     "name": "Solar lantern",
+     "quantity": 1,
+     "unit_price": 23.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "LOYAL3"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1103",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "FR12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 93.85,
+   "subtotal": 91.7,
+   "discount": 2.75,
+   "net_total": 93.85,
+   "vat_amount": 0.0,
+   "gross_total": 93.85,
+   "balance_due": 0.0
+  },
+  "#ORD-1104": {
+   "order_id": "#ORD-1104",
+   "customer_id": "C10",
+   "status": "delivered",
+   "placed_on": "2026-11-02",
+   "delivered_on": "2026-11-05",
+   "ship_to_country": "FR",
+   "items": [
+    {
+     "item_id": "it_1104_1",
+     "name": "Trekking poles (pair)",
+     "quantity": 2,
+     "unit_price": 54.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1104_2",
+     "name": "Hiking socks 2-pack",
+     "quantity": 1,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1104",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "FR12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 125.3,
+   "subtotal": 120.4,
+   "discount": 0.0,
+   "net_total": 125.3,
+   "vat_amount": 0.0,
+   "gross_total": 125.3,
+   "balance_due": 0.0
+  },
+  "#ORD-1111": {
+   "order_id": "#ORD-1111",
+   "customer_id": "C11",
+   "status": "pending",
+   "placed_on": "2026-11-12",
+   "delivered_on": null,
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1111_1",
+     "name": "Noise-cancelling earbuds",
+     "quantity": 2,
+     "unit_price": 89.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1111_2",
+     "name": "Dry bag 20L",
+     "quantity": 2,
+     "unit_price": 15.8,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1111",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "IT12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 214.5,
+   "subtotal": 209.6,
+   "discount": 0.0,
+   "net_total": 214.5,
+   "vat_amount": 0.0,
+   "gross_total": 214.5,
+   "balance_due": 0.0
+  },
+  "#ORD-1112": {
+   "order_id": "#ORD-1112",
+   "customer_id": "C11",
+   "status": "delivered",
+   "placed_on": "2026-10-09",
+   "delivered_on": "2026-10-13",
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1112_1",
+     "name": "HDMI cable 2m",
+     "quantity": 2,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1112_2",
+     "name": "Action camera mount",
+     "quantity": 1,
+     "unit_price": 14.2,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1112",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "IT12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 38.9,
+   "subtotal": 34.0,
+   "discount": 0.0,
+   "net_total": 38.9,
+   "vat_amount": 0.0,
+   "gross_total": 38.9,
+   "balance_due": 0.0
+  },
+  "#ORD-1113": {
+   "order_id": "#ORD-1113",
+   "customer_id": "C11",
+   "status": "delivered",
+   "placed_on": "2026-11-01",
+   "delivered_on": "2026-11-06",
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1113_1",
+     "name": "Bluetooth speaker",
+     "quantity": 2,
+     "unit_price": 59.0,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1113_2",
+     "name": "HDMI cable 2m",
+     "quantity": 2,
+     "unit_price": 9.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1113_3",
+     "name": "Thermo flask 1L",
+     "quantity": 1,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1113",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "IT12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 163.7,
+   "subtotal": 158.8,
+   "discount": 0.0,
+   "net_total": 163.7,
+   "vat_amount": 0.0,
+   "gross_total": 163.7,
+   "balance_due": 0.0
+  },
+  "#ORD-1114": {
+   "order_id": "#ORD-1114",
+   "customer_id": "C11",
+   "status": "delivered",
+   "placed_on": "2026-11-07",
+   "delivered_on": "2026-11-10",
+   "ship_to_country": "IT",
+   "items": [
+    {
+     "item_id": "it_1114_1",
+     "name": "Action camera mount",
+     "quantity": 2,
+     "unit_price": 14.2,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1114_2",
+     "name": "Power bank 20000mAh",
+     "quantity": 2,
+     "unit_price": 39.9,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1114",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "IT12345678901",
+    "reverse_charge": true
+   },
+   "net_paid": 113.1,
+   "subtotal": 108.2,
+   "discount": 0.0,
+   "net_total": 113.1,
+   "vat_amount": 0.0,
+   "gross_total": 113.1,
+   "balance_due": 0.0
+  },
+  "#ORD-1121": {
+   "order_id": "#ORD-1121",
+   "customer_id": "C12",
+   "status": "pending",
+   "placed_on": "2026-11-14",
+   "delivered_on": null,
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1121_1",
+     "name": "Hiking socks 2-pack",
+     "quantity": 9,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1121_2",
+     "name": "Thermo flask 1L",
+     "quantity": 1,
+     "unit_price": 21.0,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1121",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "NL123456789B01",
+    "reverse_charge": true
+   },
+   "net_paid": 137.5,
+   "subtotal": 132.6,
+   "discount": 0.0,
+   "net_total": 137.5,
+   "vat_amount": 0.0,
+   "gross_total": 137.5,
+   "balance_due": 0.0
+  },
+  "#ORD-1122": {
+   "order_id": "#ORD-1122",
+   "customer_id": "C12",
+   "status": "delivered",
+   "placed_on": "2026-10-12",
+   "delivered_on": "2026-10-16",
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1122_1",
+     "name": "Action camera mount",
+     "quantity": 1,
+     "unit_price": 14.2,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1122_2",
+     "name": "Trail headlamp",
+     "quantity": 1,
+     "unit_price": 32.5,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1122",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "NL123456789B01",
+    "reverse_charge": true
+   },
+   "net_paid": 51.6,
+   "subtotal": 46.7,
+   "discount": 0.0,
+   "net_total": 51.6,
+   "vat_amount": 0.0,
+   "gross_total": 51.6,
+   "balance_due": 0.0
+  },
+  "#ORD-1123": {
+   "order_id": "#ORD-1123",
+   "customer_id": "C12",
+   "status": "delivered",
+   "placed_on": "2026-10-23",
+   "delivered_on": "2026-10-28",
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1123_1",
+     "name": "Sleeping bag liner",
+     "quantity": 1,
+     "unit_price": 27.6,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1123_2",
+     "name": "USB-C charger 65W",
+     "quantity": 1,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1123_3",
+     "name": "Hiking socks 2-pack",
+     "quantity": 2,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [
+    "SPRING5"
+   ],
+   "shipping_fee": 4.9,
+   "linked": true,
+   "receipt_code": "RCPT-1123",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "NL123456789B01",
+    "reverse_charge": true
+   },
+   "net_paid": 77.2,
+   "subtotal": 77.3,
+   "discount": 5.0,
+   "net_total": 77.2,
+   "vat_amount": 0.0,
+   "gross_total": 77.2,
+   "balance_due": 0.0
+  },
+  "#ORD-1124": {
+   "order_id": "#ORD-1124",
+   "customer_id": "C12",
+   "status": "delivered",
+   "placed_on": "2026-10-31",
+   "delivered_on": "2026-11-03",
+   "ship_to_country": "NL",
+   "items": [
+    {
+     "item_id": "it_1124_1",
+     "name": "USB-C charger 65W",
+     "quantity": 1,
+     "unit_price": 24.9,
+     "final_sale": false,
+     "returned": false
+    },
+    {
+     "item_id": "it_1124_2",
+     "name": "Hiking socks 2-pack",
+     "quantity": 2,
+     "unit_price": 12.4,
+     "final_sale": false,
+     "returned": false
+    }
+   ],
+   "coupon_codes": [],
+   "shipping_fee": 4.9,
+   "linked": false,
+   "receipt_code": "RCPT-1124",
+   "return_request": [],
+   "invoice": {
+    "vat_rate": 0,
+    "vat_id": "NL123456789B01",
+    "reverse_charge": true
+   },
+   "net_paid": 54.6,
+   "subtotal": 49.7,
+   "discount": 0.0,
+   "net_total": 54.6,
+   "vat_amount": 0.0,
+   "gross_total": 54.6,
+   "balance_due": 0.0
+  }
+ }
+}

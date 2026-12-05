@@ -18,6 +18,7 @@ Course project for **TSIS (Topici Speciale în Inginerie Software)**, FMI Master
 
 - **`presentation/`** — the 18-slide presentation (`presentation.pptx`, built by `build_presentation.py`); **`TSIS_Project_101`** (DOCX + PDF), a four-page briefing for the team, start here; `TSIS_Project_Documentation` (DOCX + PDF), the slide-by-slide companion
 - **`DECISION.md`** — council verdict, 14-week plan, conditions, xlsx-ready registration lines
+- **`taskgen/`** + **`tau2-bench/poc/ecommerce4/`** — version 1 of the semester's two builds (2026-12-05, AI-built at the owner's request, `AI_USAGE.md` row 17): a compositional `{f_init, f_sol, f_assert}` task generator for a new dual-control store domain, and the customer-side shopping-app tools (apply coupon in cart, pay VAT difference, scan receipt, open return portal). 120 generated tasks; 728/728 offline checks with the harness's own evaluators and orchestrator (`tau2-bench/poc/ecommerce4/README.md`). **No model has been run on it yet**: difficulty calibration, the discrimination pilot and the human audit are open
 - **`corpus/CROSS_TAXONOMY.md`** — MAST-14 × TRAIL-20 cross-taxonomy study (unpublished; both-flag 60.3%; MAST mode 1.5 × Resource Abuse at lift 3.21, i.e. 3.21× above independence)
 - **`mastscope/fullrun/adamast_comparison.md`** — AdaMAST vs fixed MAST-14 (Jaccard 0.150; AdaMAST's own agreement gate rejected its induced taxonomy)
 - **`tau2-bench/UPSTREAM_DOCS_ERRATA.md`** + `ISSUE_DRAFT.md` — documentation errors found and filed upstream
@@ -30,4 +31,4 @@ Course project for **TSIS (Topici Speciale în Inginerie Software)**, FMI Master
 
 ## Tooling
 
-Each lane has verify scripts (`verify*.py`) that validate results offline. The corpus builder (`corpus/build_corpus.py`) is incremental and re-runnable.
+Each lane has verify scripts (`verify*.py`) that validate results offline. The corpus builder (`corpus/build_corpus.py`) is incremental and re-runnable. `python -m taskgen --check` tells whether the committed `ecommerce4` files are what the generator writes; `python -m taskgen` rewrites them.

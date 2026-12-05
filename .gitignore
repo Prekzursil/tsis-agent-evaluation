@@ -118,3 +118,9 @@ _audit/**/__pycache__/
 !presentation/**
 # … but never bytecode caches
 presentation/**/__pycache__/
+
+# ── taskgen: compositional task generator for the ecommerce4 domain (gated, 100% covered) ──
+!taskgen/
+!taskgen/**
+# … but never bytecode caches
+taskgen/**/__pycache__/

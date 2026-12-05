@@ -1,0 +1,60 @@
+{
+ "domain": "ecommerce4",
+ "generator_version": "1.0.0",
+ "seed": 20261205,
+ "today": "2026-11-16",
+ "tasks": 120,
+ "tasks_per_difficulty": {
+  "1": 14,
+  "2": 27,
+  "3": 27,
+  "4": 26,
+  "5": 26
+ },
+ "tasks_per_issue": {
+  "order_coupon": 36,
+  "order_cancel": 36,
+  "vat_destination": 25,
+  "vat_origin": 16,
+  "vat_reverse_charge": 23,
+  "vat_domestic_business": 19,
+  "return_item": 44,
+  "return_except_final_sale": 29,
+  "receipt_link": 33,
+  "receipt_return": 34,
+  "cart_stack": 24,
+  "cart_swap_exclusive": 25,
+  "cart_expired_alternative": 17,
+  "cart_goodwill": 22
+ },
+ "reference_tool_calls": {
+  "total": 671,
+  "by_agent": 359,
+  "by_customer": 312
+ },
+ "assertions": 701,
+ "longest_task": 5,
+ "agent_tools": [
+  "apply_coupon_to_order",
+  "approve_return",
+  "assign_coupon_to_customer",
+  "cancel_order",
+  "find_customer_by_email",
+  "get_coupon_details",
+  "get_customer",
+  "get_order_details",
+  "get_vat_settings",
+  "issue_invoice",
+  "refund_order_credit"
+ ],
+ "customer_tools": [
+  "apply_coupon_in_cart",
+  "open_return_portal",
+  "pay_vat_difference",
+  "remove_coupon_from_cart",
+  "scan_receipt",
+  "view_cart",
+  "view_coupon_wallet",
+  "view_my_orders"
+ ]
+}
