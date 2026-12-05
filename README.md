@@ -12,6 +12,8 @@ Course project for **TSIS (Topici Speciale în Inginerie Software)**, FMI Master
 | MASTscope (supporting) | [arXiv:2503.13657](https://arxiv.org/abs/2503.13657) | NO-GO (solo) | 33,889-session MAST-14 annotation (100% of dedup corpus); AdaMAST self-rejected (κ=0.315) |
 | TRAIL (supporting) | [arXiv:2505.08638](https://arxiv.org/abs/2505.08638) | NO-GO (solo) | 148/148 gold-set agreement (wF1 0.368); 7,011-session corpus annotation; sensitivity verdict at full N (2026-11-01): **STILL UNSTABLE** — 5/5 top-5 class + 3/3 impact shares outside the full-N bootstrap CI (`trail/fullrun/sensitivity.md`) |
 
+**The semester project is 3-in-1.** All three lanes are combined in one study and one presentation, anchored on τ²-bench (owner decision, `DECISION.md` §11): τ²-bench carries the graded build, TRAIL the judge-validity part and MAST-14 the failure-taxonomy part. "NO-GO (solo)" means a lane was rejected as a standalone project, not that it was dropped.
+
 ## Key artifacts
 
 - **`presentation/`** — the 18-slide presentation (`presentation.pptx`, built by `build_presentation.py`); **`TSIS_Project_101`** (DOCX + PDF), a four-page briefing for the team, start here; `TSIS_Project_Documentation` (DOCX + PDF), the slide-by-slide companion
