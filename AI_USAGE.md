@@ -34,6 +34,7 @@ no human other than the owner contributed content to this tree.
 | 14 | AI follow-up on the presentation and its companion: Claude Fable 5.2 (Anthropic) through Claude Code, 2026-12-05, at the owner's request | `presentation/build_presentation.py`, `presentation/presentation.pptx`; `presentation/TSIS_Project_Documentation.docx` and `.pdf` | (1) Slides 6 and 8 state the model's share of the judge lift as ~90% instead of ~93%: the three-row table gives (0.2065 - 0.0905) / (0.2190 - 0.0905) = 90.3%. `trail/fullrun_hierarchical_judge.md:125` and `DECISION.md` (Condition 11, F5) word that share as ~93% and are not edited; that figure matches the same split on a multiplicative scale (see row 15), and the speaker notes carry both. (2) Companion: 29 text edits bring its glossary, slide-by-slide notes, results table, demo plan, questions and findings table in line with the corrected slides (2, 4, 6-9, 11-13, 15). The PDF is re-exported from the DOCX with LibreOffice 24.2, so it embeds Carlito and Caladea, the metric-compatible stand-ins for Calibri and Cambria | `python presentation/qa_presentation.py` reports no issues; only slides 6 and 8 and their notes differ from the previous version, and both were rendered and inspected. DOCX: only `word/document.xml` differs, 563 paragraphs before and after, schema validation passes; all 21 PDF pages rendered and inspected. No measured number was changed; one derived share is recomputed from its table |
 | 15 | AI follow-up at the owner's request: Claude Fable 5.2 (Anthropic) through Claude Code, 2026-12-05 | `presentation/presentation.pptx`, `presentation/build_presentation.py`, `presentation/qa_presentation.py` (renamed from `deck.pptx`, `build_deck.py`, `qa_deck.py`); `presentation/TSIS_Project_101.docx` and `.pdf` (new); `presentation/TSIS_Project_Documentation.docx` and `.pdf`; `README.md` | (1) Naming: the presentation is called a presentation, not a deck, in its file names, on the slides and in the companion; the frozen records (`DECISION.md`, `QZP_FINISH.md`) keep their wording. (2) A four-page team briefing, `TSIS_Project_101`: what the project is, where the existing work comes from, the three lanes, the eight findings, what happened and when, the semester plan, what is easy to get wrong, who presents what, where things are, and what only people can do. (3) The ~93% in the memo is explained rather than called irreproducible: on a multiplicative scale the model accounts for ln(0.2065/0.0905) / ln(0.2190/0.0905) = 93.3% of the judge lift, and for (0.2065 - 0.0905) / (0.2190 - 0.0905) = 90.3% of the plain difference, which is what slide 6 states. Row 14's edits had said the table did not reproduce 93%; the notes of slides 6 and 8 and the companion are corrected | `python presentation/qa_presentation.py` reports no issues; apart from the document properties, only slides 5, 8, 13, 16, 17 and the notes of slides 1, 6, 8 differ from the previous file, and each changed slide was rendered and inspected. `TSIS_Project_101`: every statement re-read in its source (`DECISION.md`, `AI_USAGE.md`, the lane `RESULTS.md` files, `HARNESS_INSIGHTS.md`, the slides); schema validation passes; all 4 pages rendered and inspected. Companion: 10 text edits, only `word/document.xml` differs, 563 paragraphs before and after. No measured number was changed |
 | 16 | AI follow-up at the owner's request: Claude Fable 5.2 (Anthropic) through Claude Code, 2026-12-05 | `presentation/TSIS_Project_101.docx` and `.pdf`; `presentation/TSIS_Project_Documentation.docx` and `.pdf`; `README.md` | (1) The 3-in-1 scope is stated up front in all three: one study in three parts, anchored on tau2-bench, as `DECISION.md` §11 decided. (2) The professor's sign-off is recorded as done, on the owner's word (2026-12-05); `DECISION.md` still lists it as HUMAN-REQUIRED and is not edited. (3) The Project 101 says the repository requires Python 3.15, which is true since the 3.15-only switch was merged | Project 101: still 4 pages, schema validation passes, every page rendered and inspected. Companion: 4 text edits, only `word/document.xml` differs, 563 paragraphs before and after. No measured number was changed |
+| 17 | AI-built task generator and customer-side tools: Claude Fable 5.2 (Anthropic) through Claude Code, 2026-12-05, at the owner's request | `taskgen/` (12 modules); `tests/test_taskgen_*.py`, `tests/conftest.py`; `tau2-bench/poc/ecommerce4/` (harness adapter, generated data, README); `tau2-bench/poc/load_ecommerce4.py`; scope wiring in `pyproject.toml`, `.gitignore`, `CONTRIBUTING.md`, `README.md`; status lines in `presentation/TSIS_Project_101.docx`/`.pdf` and `presentation/TSIS_Project_Documentation.docx`/`.pdf` | Version 1 of the two contributions the semester plan gives to the team (`DECISION.md` Condition 1 and weeks 5-8; section 3 below): a compositional {f_init, f_sol, f_assert} task generator for a new dual-control store domain (14 issues in 5 groups, 674 combinations, 120 tasks emitted), and the customer-side shopping-app tools (apply coupon in cart, pay VAT difference, scan receipt, open return portal) over a user database that mirrors customer-visible state. The AI designed the rule set and wrote the code, the tests and the documentation in one session. No human wrote or reviewed this code before it was proposed for merge. No model was run on the new domain | Gate (Python 3.15): `bash scripts/verify` exit 0, 213 tests, 100% line+branch on `taskgen/` (869 statements, 218 branches). Harness (Python 3.12.3, tau2 v2.0.0 @ cc1df47): `poc/load_ecommerce4.py` exit 0, 728/728 checks: for each of the 120 tasks the harness's `EnvironmentEvaluator` scores the reference trajectory 1.0 and the empty trajectory 0.0, the harness's `Orchestrator` plays the reference solution end to end with scripted participants, and the harness state equals the plain replay; negative control: a wrong VAT treatment scores 0.0 on all 83 tasks that have one. Receipts: `tau2-bench/poc/ecommerce4/README.md`. **Not validated:** difficulty, discrimination between models, simulated-customer quality (no model run, no human audit) |
 
 Minor / attempted uses (ledger only): OpenRouter `nemotron-3.5-lightning:free` sustained
 trail corpus load; one Gemini `gemini-3.5-flash` fallback attempt for 4 mastscope
@@ -57,18 +58,28 @@ for account") before settling on nemotron-3-ultra
 
 ## 3. TEAM-new vs inherited AI estate (professor-visible scoping)
 
-- **Inherited AI estate (pre-semester, owner-solo):** everything currently in this
-  repository — lanes, corpus, tooling, results, this memo's underlying runs. The 14
-  hand-written custom τ² tasks and the momentstudio-derived rule set are part of this
-  inherited estate and do **not** clear the novelty bar on their own (DECISION.md
-  Condition 1).
-- **TEAM-new work (semester plan):** the Condition-1 compositional generator, the
-  airline autopsy, same-version cross-model rerun with CIs, dual-control shopper tools,
-  discrimination pilot, judge A/B, human 2-annotator audit — i.e., everything in the
-  §3 milestone plan of DECISION.md, executed by the 3-4 student team.
+- **Inherited AI estate (pre-semester, owner-solo):** everything that was in this
+  repository when this section was first written (2026-10-31) — lanes, corpus, tooling,
+  results, this memo's underlying runs. The 14 hand-written custom τ² tasks and the
+  momentstudio-derived rule set are part of this inherited estate and do **not** clear
+  the novelty bar on their own (DECISION.md Condition 1).
+- **AI-built during the semester (2026-12-05, at the owner's request; row 17):**
+  version 1 of the Condition-1 compositional generator and of the dual-control shopper
+  tools (`taskgen/`, `tau2-bench/poc/ecommerce4/`). Until that day both were listed
+  below as TEAM-new work. They were written by the AI workflow, not by the students,
+  and are to be presented that way. `DECISION.md` (Condition 1, §6, §7) still describes
+  them as work the team builds; that memo is a dated record and is not edited.
+- **TEAM-new work (semester plan):** the airline autopsy, same-version cross-model
+  rerun with CIs, difficulty calibration of the generated tasks, discrimination pilot,
+  judge A/B, human 2-annotator audit, and whatever the team adds to or changes in the
+  generator and the shopper tools after version 1 — i.e., the rest of the §3 milestone
+  plan of DECISION.md, executed by the 3-4 student team.
 - **HUMAN-REQUIRED** (cannot be done or signed by AI): the professor-visible scoping
   confirmation of the split above, and the explicit "not presented in another course"
-  check against the TSS-lab pricing/VAT module (Condition 5/7).
+  check against the TSS-lab pricing/VAT module (Condition 5/7). The owner reports the
+  professor's sign-off as done on 2026-12-05 (row 16). It was given **before** version 1
+  of the generator and the shopper tools was built by AI and does not cover that
+  change: the owner has to tell the professor.
 
 ## 4. Known limits of the AI-produced evidence
 
@@ -81,5 +92,10 @@ for account") before settling on nemotron-3-ultra
 - The MASTscope gate passed while derived private content leaked into a published
   artifact — a false pass caught only by human-directed audit (DECISION.md §5.3). Gates
   verify what they are told to verify; they are necessary, not sufficient.
+- The generated `ecommerce4` domain (row 17) has offline evidence only. Its 120 tasks
+  are well-formed and solvable under the harness's own evaluators; whether they are
+  hard, whether they tell models apart and whether the simulated customer behaves well
+  on them is unmeasured (no model run; Conditions 4 and 5 are open). The rule set is a
+  teaching model of EU VAT designed by the AI, not reviewed by a tax or domain expert.
 - **HUMAN-REQUIRED:** the first human-validated labels in this project (Condition 5:
   2-annotator user-simulator audit) — no lane currently has any.

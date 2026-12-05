@@ -13,7 +13,7 @@ and native CI:
 | Gate | What it enforces | Where |
 |---|---|---|
 | `tsis-ci` | tests + **100% line AND branch coverage** on the measured scope, on ubuntu + windows, py3.15, compile-check of every tracked script | `.github/workflows/ci.yml` |
-| `quality` | ruff lint+format (corpus/ + tests/), basedpyright (standard), coverage re-asserted, opengrep SAST, gitleaks, osv-scanner — **zero tolerance** (`deps-severity-floor: any`) | `.github/workflows/quality.yml` |
+| `quality` | ruff lint+format (corpus/ + taskgen/ + tests/), basedpyright (standard), coverage re-asserted, opengrep SAST, gitleaks, osv-scanner — **zero tolerance** (`deps-severity-floor: any`) | `.github/workflows/quality.yml` |
 | `CodeQL` | code scanning, on push/PR/weekly | `.github/workflows/codeql.yml` |
 
 Run locally before pushing:
@@ -32,15 +32,23 @@ Measured at **100% line+branch** (enforced, not aspirational):
 - `corpus/cross_taxonomy_join.py` — the cross-taxonomy statistics engine
   (pure statistics + a file-driven `main()`; exercised end-to-end on three
   synthetic fixtures: rich, degenerate-both-flagged, degenerate-all-clean)
+- `taskgen/` — the compositional task generator and the whole logic of the
+  `ecommerce4` domain (rules, agent tools, customer tools, solvability check).
+  It imports nothing from the tau2 harness, so the suite reaches every line.
+  It also has to stay importable on Python 3.12, the harness's interpreter:
+  `tests/test_taskgen_compat.py` guards the syntax and the annotations.
 
 Deliberately **outside** the measured scope — lane drivers coupled to the
 uncommitted tau2-bench harness clone, private result data, and LLM API lanes;
 their published `RESULTS.md` tables are the delivered evidence:
 
 - `corpus/build_corpus.py`, `tau2-bench/*`, `trail/*`, `mastscope/*`, `_audit/*`
+  (this includes the harness adapter in `tau2-bench/poc/ecommerce4/`, which
+  only wraps `taskgen`; its evidence is `poc/load_ecommerce4.py`, run with the
+  harness)
 
 The same freeze rationale applies to ruff/basedpyright scoping in
-`pyproject.toml`: `corpus/` and `tests/` are fully gated; the lane trees are
+`pyproject.toml`: `corpus/`, `taskgen/` and `tests/` are fully gated; the lane trees are
 excluded because they import the harness via runtime `sys.path` insertion and
 are reproduced by re-running lanes, not by unit tests.
 
@@ -71,4 +79,6 @@ See `SECURITY.md` for vulnerabilities, `.github/ISSUE_TEMPLATE/` for bugs.
 
 This evaluation was produced by an AI workflow (GLM-5.3 + grok-4.7 + NVIDIA
 NIM lanes); usage and validation are documented in `DECISION.md` and the
-per-lane reports.
+per-lane reports. `AI_USAGE.md` is the asset-by-asset inventory; it also lists
+what was added later with Claude, including version 1 of the task generator
+(`taskgen/`).
