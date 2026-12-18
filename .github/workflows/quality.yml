@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   quality:
-    uses: Prekzursil/quality-zero-platform/.github/workflows/reusable-quality.yml@45832de9c105d720d5d1ce47ba890b4c34342433
+    uses: Prekzursil/quality-zero-platform/.github/workflows/reusable-quality.yml@0e805dd9946ce626bb842a15ba120c80da557e2e
     with:
       deps-severity-floor: any
       # the platform default is 3.12; this repo runs its gate on the latest stable release
